@@ -1,4 +1,5 @@
-﻿import pandas as pd
+﻿
+import pandas as pd
 
 
 def clean_orders(df):
@@ -12,6 +13,7 @@ def clean_orders(df):
             "missing_cells": int(df.isna().sum().sum()),
             "missing_by_column": df.isna().sum().to_dict()
         })
+
         print("\n" + step)
         print("Rows:", len(df))
         print("Missing cells:", int(df.isna().sum().sum()))
@@ -63,27 +65,40 @@ def clean_orders(df):
             df["distance_km"], errors="coerce"
         )
 
-    if "order_ts" in df.columns:
-        raw_dates = df["order_ts"].astype("string").str.strip()
-        df["order_ts"] = pd.to_datetime(
-            raw_dates,
-            format="mixed",
-            dayfirst=True,
+        if "order_ts" in df.columns:
+           raw_dates = df["order_ts"].astype("string").str.strip()
+
+        slash_dates = raw_dates.str.contains("/", na=False)
+
+        parsed_dates = pd.Series(
+            pd.NaT, index=df.index, dtype="datetime64[ns]"
+        )
+
+        parsed_dates.loc[~slash_dates] = pd.to_datetime(
+            raw_dates.loc[~slash_dates], errors="coerce"
+        )
+
+        parsed_dates.loc[slash_dates] = pd.to_datetime(
+            raw_dates.loc[slash_dates],
+            format="%d/%m/%Y %H:%M",
             errors="coerce"
         )
 
+        df["order_ts"] = parsed_dates
     log_status("STEP 3: Data type correction")
+
+    
 
     # STEP 4: Remove impossible values
     if "items" in df.columns:
         df = df[
-            df["items"].isna() | (df["items"] > 0)
+            df["items"].isna() | (df["items"] >= 1)
         ].copy()
 
     if "distance_km" in df.columns:
         df = df[
             df["distance_km"].isna()
-            | (df["distance_km"] >= 0)
+            | (df["distance_km"] > 0)
         ].copy()
 
     log_status("STEP 4: Impossible value removal")
