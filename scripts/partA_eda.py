@@ -122,6 +122,19 @@ report += f"""
 | Timeliness | Dates outside expected window or invalid | {outside_window} rows |
 """
 
+report += """
+## 4. Data Cleaning Actions and Their Impact
+
+| Data Quality Issue | Cleaning Action |
+|---|---|
+| Duplicate orders | Removed duplicate records |
+| Missing values | Used training medians and modes for imputation |
+| Inconsistent text | Standardised text values |
+| Mixed date formats | Converted dates using explicit formats |
+| Invalid distances | Removed negative distances |
+| Invalid item counts | Removed zero or negative items |
+| Invalid order values | Converted values into numeric format |
+"""
 with open("reports/partA_eda_report.md", "w", encoding="utf-8") as file:
     file.write(report)
 

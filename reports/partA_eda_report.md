@@ -27,3 +27,15 @@
 | Consistency | City spelling/case differences | 1405 rows |
 | Consistency | Order values not convertible to numbers | 0 rows |
 | Timeliness | Dates outside expected window or invalid | 2679 rows |
+
+## 4. Data Cleaning Actions and Their Impact
+
+| Data Quality Issue | Cleaning Action |
+|---|---|
+| Duplicate orders | Removed duplicate records |
+| Missing values | Used training medians and modes for imputation |
+| Inconsistent text | Standardised text values |
+| Mixed date formats | Converted dates using explicit formats |
+| Invalid distances | Removed negative distances |
+| Invalid item counts | Removed zero or negative items |
+| Invalid order values | Converted values into numeric format |

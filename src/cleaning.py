@@ -10,13 +10,24 @@ def clean_orders(df):
         audit.append({
             "step": step,
             "rows": len(df),
-            "missing_cells": int(df.isna().sum().sum()),
-            "missing_by_column": df.isna().sum().to_dict()
+            "missing_cells": int(
+    df[["distance_km", "prep_time_min", "rider_load", "weather"]]
+    .isna().sum().sum()
+),
+            "missing_by_column": df[
+    ["distance_km", "prep_time_min", "rider_load", "weather"]
+].isna().sum().to_dict()
         })
 
         print("\n" + step)
         print("Rows:", len(df))
-        print("Missing cells:", int(df.isna().sum().sum()))
+        print(
+    "Missing cells:",
+    int(
+        df[["distance_km", "prep_time_min", "rider_load", "weather"]]
+        .isna().sum().sum()
+    )
+)
 
     print("RAW DATA ROWS:", len(df))
 
@@ -42,6 +53,7 @@ def clean_orders(df):
 
     log_status("STEP 2: String standardisation")
 
+    
     # STEP 3: Correct data types
     if "order_value_inr" in df.columns:
         values = (
@@ -65,9 +77,9 @@ def clean_orders(df):
             df["distance_km"], errors="coerce"
         )
 
-        if "order_ts" in df.columns:
-           raw_dates = df["order_ts"].astype("string").str.strip()
-
+    # Parse order_ts using explicit date formats
+    if "order_ts" in df.columns:
+        raw_dates = df["order_ts"].astype("string").str.strip()
         slash_dates = raw_dates.str.contains("/", na=False)
 
         parsed_dates = pd.Series(
@@ -75,7 +87,9 @@ def clean_orders(df):
         )
 
         parsed_dates.loc[~slash_dates] = pd.to_datetime(
-            raw_dates.loc[~slash_dates], errors="coerce"
+            raw_dates.loc[~slash_dates],
+            format="%Y-%m-%d %H:%M",
+            errors="coerce"
         )
 
         parsed_dates.loc[slash_dates] = pd.to_datetime(
@@ -85,7 +99,9 @@ def clean_orders(df):
         )
 
         df["order_ts"] = parsed_dates
+
     log_status("STEP 3: Data type correction")
+
 
     
 

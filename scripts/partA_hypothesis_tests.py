@@ -82,16 +82,16 @@ else:
         clear, rain, alternative="two-sided"
     )
 
-print("H0: Mean delivery time is equal for clear and rain weather.")
-print("H1: Delivery time differs between clear and rain weather.")
+print("H0: Delivery time distributions are equal for clear and rain weather.")
+print("H1: Delivery time distributions differ between clear and rain weather.")
 print("Selected test:", test_name)
 print("Test statistic:", result.statistic)
 print("P-value:", result.pvalue)
 print("Decision:", decision(result.pvalue))
 
 add("\n## Test 2: Clear vs Rain")
-add("H0: Mean delivery time is equal for clear and rain weather.")
-add("H1: Delivery time differs between clear and rain weather.")
+add("H0: Delivery time distributions are equal for clear and rain weather.")
+add("H1: Delivery time distributions differ between clear and rain weather.")
 add(f"Selected test: {test_name}")
 add(f"Test statistic: {result.statistic:.6f}")
 add(f"P-value: {result.pvalue:.6g}")

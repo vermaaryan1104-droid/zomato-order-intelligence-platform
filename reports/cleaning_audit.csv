@@ -1,5 +1,5 @@
 step,rows,missing_cells,missing_by_column
-STEP 1: Duplicate removal,12000,1200,"{'order_id': 0, 'customer_id': 0, 'restaurant_id': 0, 'order_ts': 0, 'city': 0, 'items': 0, 'order_value_inr': 0, 'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 0, 'payment_mode': 0, 'promo_used': 0, 'delivery_time_min': 0, 'cancelled': 0, 'refund_issued': 0}"
-STEP 2: String standardisation,12000,1440,"{'order_id': 0, 'customer_id': 0, 'restaurant_id': 0, 'order_ts': 0, 'city': 0, 'items': 0, 'order_value_inr': 0, 'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 240, 'payment_mode': 0, 'promo_used': 0, 'delivery_time_min': 0, 'cancelled': 0, 'refund_issued': 0}"
-STEP 3: Data type correction,12000,1440,"{'order_id': 0, 'customer_id': 0, 'restaurant_id': 0, 'order_ts': 0, 'city': 0, 'items': 0, 'order_value_inr': 0, 'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 240, 'payment_mode': 0, 'promo_used': 0, 'delivery_time_min': 0, 'cancelled': 0, 'refund_issued': 0}"
-STEP 4: Impossible value removal,11960,1437,"{'order_id': 0, 'customer_id': 0, 'restaurant_id': 0, 'order_ts': 0, 'city': 0, 'items': 0, 'order_value_inr': 0, 'distance_km': 479, 'prep_time_min': 360, 'rider_load': 359, 'weather': 239, 'payment_mode': 0, 'promo_used': 0, 'delivery_time_min': 0, 'cancelled': 0, 'refund_issued': 0}"
+STEP 1: Duplicate removal,12000,1200,"{'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 0}"
+STEP 2: String standardisation,12000,1440,"{'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 240}"
+STEP 3: Data type correction,12000,1440,"{'distance_km': 480, 'prep_time_min': 360, 'rider_load': 360, 'weather': 240}"
+STEP 4: Impossible value removal,11960,1437,"{'distance_km': 479, 'prep_time_min': 360, 'rider_load': 359, 'weather': 239}"

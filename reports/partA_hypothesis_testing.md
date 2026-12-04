@@ -25,9 +25,9 @@ Rain decision: Reject H0: statistically significant result.
 
 ## Test 2: Clear vs Rain
 
-H0: Mean delivery time is equal for clear and rain weather.
+H0: Delivery time distributions are equal for clear and rain weather.
 
-H1: Delivery time differs between clear and rain weather.
+H1: Delivery time distributions differ between clear and rain weather.
 
 Selected test: Mann-Whitney U test
 
