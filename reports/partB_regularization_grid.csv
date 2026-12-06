@@ -1,0 +1,12 @@
+model,alpha,validation_rmse
+Ridge,0.01,6.02442
+Ridge,0.1,6.02437
+Ridge,1.0,6.02392
+Ridge,10.0,6.02061
+Ridge,100.0,6.04676
+Lasso,0.001,6.0231
+Lasso,0.01,6.01552
+Lasso,0.1,6.03434
+ElasticNet,0.001,6.02204
+ElasticNet,0.01,6.01851
+ElasticNet,0.1,6.24898

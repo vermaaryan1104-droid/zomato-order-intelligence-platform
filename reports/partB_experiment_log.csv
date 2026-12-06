@@ -1,0 +1,17 @@
+run_id,status,model,parameters,val_rmse,test_rmse,data_version,test_r2,baseline_test_rmse,target_test_rmse
+1,VALIDATION,Linear Regression,"{""model"": ""LinearRegression""}",6.02442,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+2,VALIDATION,KNN 5,"{""n_neighbors"": 5}",7.78708,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+3,VALIDATION,Ridge,"{""alpha"": 0.01}",6.02442,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+4,VALIDATION,Ridge,"{""alpha"": 0.1}",6.02441,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+5,VALIDATION,Ridge,"{""alpha"": 1}",6.02428,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+6,VALIDATION,Ridge,"{""alpha"": 10}",6.02327,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+7,VALIDATION,Ridge,"{""alpha"": 100}",6.03091,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+8,VALIDATION,Lasso,"{""alpha"": 0.001}",6.0235,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+9,VALIDATION,Lasso,"{""alpha"": 0.01}",6.01723,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+10,VALIDATION,Lasso,"{""alpha"": 0.1}",6.02486,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+11,VALIDATION,ElasticNet,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",6.02348,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+12,VALIDATION,ElasticNet,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",6.02043,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+13,VALIDATION,ElasticNet,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",6.15251,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+14,VALIDATION,Random Forest tuned,"{""n_estimators"": 200, ""max_depth"": 10, ""min_samples_split"": 5}",6.21336,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+15,VALIDATION,XGBoost early stopping,"{""max_depth"": 6, ""learning_rate"": 0.05, ""early_stopping_rounds"": 20}",6.14469,,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,,,
+16,FINAL,Random Forest final,"{""n_estimators"": 200, ""max_depth"": 10, ""min_samples_split"": 5}",6.21336,6.36798,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,0.81359,14.74962,10.32474

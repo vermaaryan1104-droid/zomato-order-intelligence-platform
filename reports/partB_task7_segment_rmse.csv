@@ -1,0 +1,4 @@
+Distance Segment,Orders,RMSE
+Short (<=3 km),950,5.337
+Medium (3-7 km),1021,5.694
+Long (>7 km),330,7.567

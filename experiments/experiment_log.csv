@@ -1,0 +1,19 @@
+run_id,model,data_version,params_json,cv_rmse_mean,cv_rmse_std,val_rmse,test_rmse,test_mae,test_r2,notes
+1,Linear Regression,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""model"": ""LinearRegression""}",5.9963,0.13254,6.02442,,,,Validation experiment
+2,KNN 5,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""n_neighbors"": 5}",7.88256,0.23811,7.78708,,,,Validation experiment
+3,Ridge,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.01}",5.9963,0.13254,6.02442,,,,Validation experiment
+4,Ridge,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.1}",5.9963,0.13254,6.02441,,,,Validation experiment
+5,Ridge,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 1}",5.99628,0.13257,6.02428,,,,Validation experiment
+6,Ridge,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 10}",5.99647,0.13282,6.02327,,,,Validation experiment
+7,Ridge,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 100}",6.02383,0.13519,6.03091,,,,Validation experiment
+8,Lasso,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.001}",5.99581,0.1324,6.0235,,,,Validation experiment
+9,Lasso,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.01}",5.99391,0.13114,6.01723,,,,Validation experiment
+10,Lasso,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.1}",6.00484,0.13052,6.02486,,,,Validation experiment
+11,ElasticNet,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",5.996,0.13256,6.02348,,,,Validation experiment
+12,ElasticNet,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",5.99827,0.13248,6.02043,,,,Validation experiment
+13,ElasticNet,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",6.1604,0.1431,6.15251,,,,Validation experiment
+14,Random Forest tuned,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""n_estimators"": 200, ""max_depth"": 10, ""min_samples_split"": 5}",6.32914,0.15068,6.21336,,,,Validation experiment
+15,XGBoost early stopping,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""max_depth"": 6, ""learning_rate"": 0.05, ""early_stopping_rounds"": 20}",6.3403,0.16284,6.14469,,,,Validation experiment
+16,Random Forest Grid Search,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""model__max_depth"": 8, ""model__min_samples_split"": 5, ""model__n_estimators"": 200}",6.31976,0.15064,6.20898,,,,12 candidates; 5-fold exhaustive GridSearchCV
+17,Random Forest Randomized Search,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""model__n_estimators"": 250, ""model__min_samples_split"": 3, ""model__min_samples_leaf"": 4, ""model__max_features"": 0.7, ""model__max_depth"": 10}",6.27542,0.15567,6.20132,,,,20 configurations; 5-fold RandomizedSearchCV
+FINAL,Random Forest final,36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef,"{""n_estimators"": 200, ""max_depth"": 10, ""min_samples_split"": 5}",6.32707,0.15122,6.21336,6.36798,4.87554,0.81359,Final model evaluated once on test set

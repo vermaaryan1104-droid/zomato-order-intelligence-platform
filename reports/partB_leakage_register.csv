@@ -1,0 +1,11 @@
+Column,Decision,Reason
+order_id,Excluded,Unique order identifier; not a predictive feature.
+customer_id,Excluded,Customer identifier; excluded to avoid ID-based learning.
+restaurant_id,Transformed,Replaced with training-set order frequency.
+order_ts,Transformed,"Used to extract hour, peak-hour and cyclical features."
+prep_time_min,Excluded,Assumed unavailable when the customer first sees the ETA.
+rider_load,Excluded,Assumed unavailable when the customer first sees the ETA.
+delivery_time_min,Excluded,Target variable being predicted.
+cancelled,Excluded,Future order outcome; would cause target leakage.
+refund_issued,Excluded,Future refund outcome; would cause target leakage.
+is_value_outlier,Excluded,"Data-quality flag, not assumed available at serving time."

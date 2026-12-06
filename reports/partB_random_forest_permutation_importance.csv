@@ -1,0 +1,17 @@
+feature,permutation_importance
+distance_km,10.262890328920246
+restaurant_id,2.8203376920997414
+weather,2.323585326523915
+order_ts,0.864292805729382
+city,0.026058209354955154
+payment_mode,0.007805624251456855
+order_value_inr,0.0010290106876821524
+customer_id,0.0
+promo_used,0.0
+order_id,0.0
+rider_load,0.0
+prep_time_min,0.0
+refund_issued,0.0
+cancelled,0.0
+is_value_outlier,0.0
+items,-0.009493192321693478

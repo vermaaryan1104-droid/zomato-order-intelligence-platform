@@ -1,0 +1,2 @@
+Model,Best Parameters,Best CV RMSE,CV Folds
+Random Forest,"{'model__max_depth': 10, 'model__min_samples_split': 5, 'model__n_estimators': 200}",6.257,5

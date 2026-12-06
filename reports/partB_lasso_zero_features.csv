@@ -1,0 +1,8 @@
+Feature,Coefficient
+numeric__hour_sin,0.0
+numeric__hour_cos,-0.0
+categorical__city_Mumbai,-0.0
+categorical__city_Pune,-0.0
+categorical__payment_mode_cod,-0.0
+categorical__payment_mode_wallet,-0.0
+categorical__distance_band_medium,-0.0

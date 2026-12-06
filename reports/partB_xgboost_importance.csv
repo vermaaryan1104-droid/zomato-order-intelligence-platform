@@ -1,0 +1,35 @@
+feature,importance
+categorical__distance_band_long,0.48514155
+categorical__distance_band_short,0.17189616
+numeric__distance_km,0.10209873
+categorical__weather_clear,0.045656484
+numeric__distance_rain_interaction,0.030624865
+numeric__rain_indicator,0.028429512
+categorical__distance_band_medium,0.025493236
+numeric__avg_prep_min,0.022929333
+categorical__weather_heavy_rain,0.01657915
+numeric__peak_hour,0.014931963
+categorical__weather_rain,0.00926353
+numeric__hour,0.0026261625
+numeric__hour_cos,0.0025575706
+numeric__hour_sin,0.0024935238
+categorical__cuisine_Pizza,0.0024162366
+numeric__restaurant_order_frequency,0.0024155746
+categorical__payment_mode_upi,0.0023530887
+categorical__cuisine_South Indian,0.0022277578
+categorical__payment_mode_wallet,0.0020969976
+numeric__rating,0.0020930152
+categorical__cuisine_Biryani,0.0020920937
+categorical__city_Delhi,0.0020702814
+categorical__cuisine_Desserts,0.0020603568
+categorical__cuisine_North Indian,0.0020428647
+categorical__city_Mumbai,0.0020342977
+numeric__order_value_inr,0.0019596186
+numeric__price_tier,0.0019300408
+categorical__cuisine_Chinese,0.0018945177
+categorical__city_Bengaluru,0.001762464
+categorical__payment_mode_cod,0.0016709625
+categorical__city_Pune,0.0015823196
+numeric__items,0.0015527289
+categorical__city_Hyderabad,0.0015486401
+categorical__payment_mode_card,0.0014743696

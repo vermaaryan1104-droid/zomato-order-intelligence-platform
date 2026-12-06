@@ -1,0 +1,4 @@
+distance_band,orders,rmse
+Short (<=3 km),738,5.2096764898405485
+Medium (3-7 km),841,5.87226071601636
+Long (>7 km),268,6.821404773402098
