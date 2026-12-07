@@ -1,0 +1,6 @@
+{
+    "threshold": 0.1,
+    "training_oof_cost_per_1000": 6256.793478260869,
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15
+}
