@@ -127,3 +127,39 @@ Top five global features:
 ## Technologies Used
 
 Python, Pandas, NumPy, SciPy, Scikit-learn, Imbalanced-learn, XGBoost, SHAP, Matplotlib, Seaborn and Joblib.
+
+
+## Stage 3 - PyTorch Neural Network Challenger
+
+Built a neural network using PyTorch to predict order cancellation risk.
+
+### Architecture
+- Input features: 28
+- Hidden layers: 64 and 32 neurons
+- Batch Normalization and ReLU
+- Output: 1 neuron
+- Total trainable parameters: 4,161
+
+### Training
+- Optimizer: Adam
+- Loss: BCEWithLogitsLoss
+- Batch size: 256
+- Early stopping with patience 8
+- Best epoch: 8
+- Best validation PR-AUC: 0.2127
+
+### Test Results
+
+| Model | PR-AUC | Precision | Recall | Cost per 1000 |
+|---|---:|---:|---:|---:|
+| Stage 2 | 0.2403 | 0.1824 | 0.5032 | ₹6,132.94 |
+| Neural Network | 0.1778 | 0.1559 | 0.4904 | ₹6,628.34 |
+
+### Conclusion
+The Stage 2 model performed better than the neural network on all four test metrics. Therefore, Stage 2 remains the recommended model.
+
+### Stage 3 Files
+- `scripts/partB_neural_challenger.py`
+- `models/cancel_mlp.pt`
+- `reports/partB_neural_challenger.md`
+- `reports/partB_neural_training_history.csv`
