@@ -65,11 +65,7 @@
 | Neural Network | 0.1778 | 0.1559 | 0.4904 | ₹6628.34 |
 
 
+
 ## 7. Recommendation
 
-The Stage 2 model is recommended for deployment.
-It achieved better PR-AUC, precision, recall and lower
-operating cost than the neural network on the test set.
-
-The neural network did not provide sufficient improvement
-to justify replacing the simpler Stage 2 model.
+The Stage 2 Logistic Regression model is recommended for deployment. It achieved better test PR-AUC (0.2403 vs 0.1778), precision (0.1824 vs 0.1559), and recall (0.5032 vs 0.4904). Its estimated operating cost was also lower at ₹6,132.94 per 1,000 orders, compared with ₹6,628.34 for the neural network. Logistic Regression is simpler to interpret through its feature coefficients, while the neural network is more complex and less transparent. Since the neural network did not improve predictive performance or operating cost, it does not justify replacing the Stage 2 model.
