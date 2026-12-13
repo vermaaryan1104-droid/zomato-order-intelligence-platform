@@ -1,165 +1,517 @@
 # Zomato Order Intelligence Platform
 
-Zomato Order Intelligence Platform – Machine Learning Capstone Project.
+**End-to-End Data Analytics and Machine Learning Capstone Project**
 
-## Project Overview
+A Python-based food delivery intelligence project focused on data cleaning, statistical analysis, delivery time prediction, cancellation risk classification, customer segmentation, anomaly detection, and restaurant recommendations.
 
-This project analyzes Zomato order data through data cleaning, statistical analysis, exploratory data analysis, and machine learning.
+---
 
-The project includes delivery time prediction, cancellation risk classification, and data-driven insights to support food delivery operations.
+## 1. Project Overview
 
-## Data Dictionary – orders.csv
+The Zomato Order Intelligence Platform analyzes food delivery datasets to generate useful business insights and build machine learning solutions.
 
-| Column | Description |
+The project is divided into three major parts:
+
+- **Part A:** Data Cleaning, Statistical Analysis and Exploratory Data Analysis.
+- **Part B:** Delivery Time Prediction, Cancellation Risk Classification and Neural Network Challenger.
+- **Part C:** Customer Segmentation, Anomaly Detection and Restaurant Recommendation System.
+
+## 2. Project Objectives
+
+- Clean and preprocess raw order data.
+- Perform statistical analysis and exploratory data analysis.
+- Predict food delivery time using machine learning.
+- Predict the probability of order cancellation.
+- Compare traditional machine learning and deep learning models.
+- Segment customers based on purchasing behaviour.
+- Detect unusual orders using anomaly detection techniques.
+- Recommend restaurants using collaborative filtering.
+
+---
+
+## 3. Technologies Used
+
+| Category | Technologies |
 |---|---|
-| order_id | Unique order identifier |
-| customer_id | Unique customer identifier |
-| restaurant_id | Unique restaurant identifier |
-| order_ts | Date and time when the order was placed |
-| city | City where the order was placed |
-| items | Number of items in the order |
-| order_value_inr | Order value in Indian Rupees |
-| distance_km | Delivery distance in kilometres |
-| prep_time_min | Restaurant preparation time in minutes |
-| rider_load | Rider workload |
-| weather | Weather condition during delivery |
-| payment_mode | Payment method used for the order |
-| promo_used | Indicates whether a promotional offer was used |
-| delivery_time_min | Delivery time in minutes |
-| cancelled | Indicates whether the order was cancelled |
-| refund_issued | Indicates whether a refund was issued |
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Scientific Computing | SciPy |
+| Machine Learning | Scikit-learn, XGBoost |
+| Deep Learning | PyTorch |
+| Model Explainability | SHAP |
+| Data Visualization | Matplotlib, Seaborn |
+| Model Saving | Joblib |
+| Development Tools | VS Code, Git, GitHub |
 
-## Other Project Files
+---
 
-- `data/generate_data.py` – Generates the project datasets.
-- `data/customers.csv` – Customer information.
-- `data/restaurants.csv` – Restaurant information.
-- `data/orders.csv` – Raw order dataset.
-- `data/anomaly_truth.csv` – Anomaly reference data.
-- `data/interactions.csv` – User interaction data.
-- `data/tickets.csv` – Customer support ticket data.
-- `data/golden_set.json` – Golden evaluation dataset.
-- `data/help_center.json` – Help centre information.
-- `src/cleaning.py` – Data cleaning functions.
-- `src/features.py` – Feature engineering functions.
-- `scripts/` – Analysis and machine learning scripts.
-- `reports/` – Generated project reports.
-- `models/` – Saved machine learning models.
-- `tests/` – Project tests.
+# 4. Part A – Data Cleaning and Analysis
 
-## Part A Outputs – Data Analysis
+Part A focuses on cleaning, preparing and understanding the project datasets.
 
-- Cleaned order dataset
-- Training and testing datasets
-- Imputed datasets
-- Data cleaning audit
-- Statistical analysis
-- Exploratory data analysis
-- Hypothesis testing
-- NumPy and Pandas comparison
+### Key Activities
+
+- Duplicate removal.
+- Missing-value analysis and treatment.
+- Data standardization.
+- Data cleaning audit.
+- Statistical analysis.
+- Exploratory data analysis.
+- Hypothesis testing.
+- NumPy and Pandas comparison.
+
+### Part A Deliverables
+
+- Cleaned order dataset.
+- Training and testing datasets.
+- Data cleaning audit report.
+- Missing-value report.
+- Statistical summary.
+- Exploratory data analysis reports.
+
+---
+
+# 5. Part B – Machine Learning
 
 ## Stage 1 – ETA Regression
 
-Developed a machine learning model to predict food delivery time.
+Developed a machine learning pipeline to predict food delivery time in minutes.
 
-**Results:**
-- Baseline test RMSE: 14.74962
-- Final test RMSE: 6.36798
-- RMSE improvement: 56.83%
+### Model Performance
 
-Saved model: `models/eta_pipeline.joblib`
+| Metric | Result |
+|---|---:|
+| Baseline Test RMSE | 14.74962 |
+| Final Test RMSE | 6.36798 |
+| RMSE Improvement | 56.83% |
 
-## Stage 2 – Cancellation Risk Classifier
+The final model reduced prediction error by 56.83% compared with the baseline.
+
+**Saved Model:** `models/eta_pipeline.joblib`
+
+## Stage 2 – Cancellation Risk Classification
 
 Developed a classification model to predict whether a food delivery order is likely to be cancelled.
 
-### Dataset
-
-- Training records: 9,568
-- Testing records: 2,392
-- Positive class: `cancelled = 1`
-- Training cancellations: 626
-- Test cancellations: 157
-
 ### Models Compared
 
-Five approaches were evaluated using stratified 5-fold cross-validation:
+1. Logistic Regression.
+2. Logistic Regression with class weights.
+3. Logistic Regression with SMOTE.
+4. Random Forest with class weights.
+5. XGBoost with class imbalance weighting.
 
-1. Logistic Regression
-2. Logistic Regression with class weights
-3. Logistic Regression with SMOTE
-4. Random Forest with class weights
-5. XGBoost with class imbalance weighting
+**Selected Model:** Logistic Regression.
 
-**Selected model:** Logistic Regression, based on the highest mean cross-validated PR-AUC of 0.1986.
+The model was selected based on the highest mean cross-validated PR-AUC of 0.1986.
 
 ### Business Cost Optimization
 
-- False Negative cost: ₹120
-- False Positive cost: ₹15
-- Selected decision threshold: 0.10
-- Threshold selected using training out-of-fold predictions.
+| Parameter | Value |
+|---|---:|
+| False Negative Cost | ₹120 |
+| False Positive Cost | ₹15 |
+| Selected Threshold | 0.10 |
 
-**Test results at threshold 0.10:**
-- Precision: 0.1824
-- Recall: 0.5032
-- Cost: ₹6,132.94 per 1,000 orders
+The decision threshold was selected using training out-of-fold predictions.
+
+### Test Performance
+
+| Metric | Result |
+|---|---:|
+| PR-AUC | 0.2403 |
+| Precision | 0.1824 |
+| Recall | 0.5032 |
+| Cost per 1,000 Orders | ₹6,132.94 |
 
 ### Model Explainability
 
-SHAP TreeExplainer with XGBoost was used to understand feature contributions and explain predictions for high-, medium- and low-risk orders.
+SHAP TreeExplainer with XGBoost was used for exploratory feature explainability.
 
 Top five global features:
 
-1. Distance
-2. Order value
-3. Cash-on-delivery payment
-4. Average preparation time
-5. Heavy rain
+1. Distance.
+2. Order value.
+3. Cash-on-delivery payment.
+4. Average preparation time.
+5. Heavy rain.
 
-### Stage 2 Deliverables
+**Note:** Logistic Regression is the final cancellation classification model. XGBoost was used for exploratory explainability, not as the deployed classifier.
 
-- `scripts/partB_cancel_risk.py`
-- `reports/partB_cancel_risk.md`
-- `models/cancel_pipeline.joblib`
-- `models/cancel_threshold.json`
+### Stage 2 Files
 
-## Technologies Used
+- `scripts/partB_cancel_risk.py` – Cancellation risk model training and evaluation.
+- `reports/partB_cancel_risk.md` – Cancellation risk analysis report.
+- `models/cancel_pipeline.joblib` – Saved cancellation classification pipeline.
+- `models/cancel_threshold.json` – Selected decision threshold.
 
-Python, Pandas, NumPy, SciPy, Scikit-learn, Imbalanced-learn, XGBoost, SHAP, Matplotlib, Seaborn and Joblib.
+## Stage 3 – PyTorch Neural Network Challenger
 
-
-## Stage 3 - PyTorch Neural Network Challenger
-
-Built a neural network using PyTorch to predict order cancellation risk.
+Built a neural network using PyTorch to evaluate whether deep learning could improve cancellation prediction.
 
 ### Architecture
-- Input features: 28
-- Hidden layers: 64 and 32 neurons
-- Batch Normalization and ReLU
-- Output: 1 neuron
-- Total trainable parameters: 4,161
 
-### Training
-- Optimizer: Adam
-- Loss: BCEWithLogitsLoss
-- Batch size: 256
-- Early stopping with patience 8
-- Best epoch: 8
-- Best validation PR-AUC: 0.2127
+- Input features: 28.
+- Hidden layers: 64 and 32 neurons.
+- Batch Normalization and ReLU activation.
+- Output layer: 1 neuron.
+- Trainable parameters: 4,161.
 
-### Test Results
+### Training Configuration
 
-| Model | PR-AUC | Precision | Recall | Cost per 1000 |
+| Parameter | Value |
+|---|---|
+| Optimizer | Adam |
+| Loss Function | BCEWithLogitsLoss |
+| Batch Size | 256 |
+| Early Stopping Patience | 8 |
+| Best Epoch | 8 |
+| Best Validation PR-AUC | 0.2127 |
+
+### Test Performance Comparison
+
+| Model | PR-AUC | Precision | Recall | Cost per 1,000 Orders |
 |---|---:|---:|---:|---:|
-| Stage 2 | 0.2403 | 0.1824 | 0.5032 | ₹6,132.94 |
+| Stage 2 Logistic Regression | 0.2403 | 0.1824 | 0.5032 | ₹6,132.94 |
 | Neural Network | 0.1778 | 0.1559 | 0.4904 | ₹6,628.34 |
 
 ### Conclusion
-The Stage 2 model performed better than the neural network on all four test metrics. Therefore, Stage 2 remains the recommended model.
+
+The Stage 2 Logistic Regression model performed better than the neural network on all four test metrics.
+
+Therefore, Logistic Regression remains the recommended cancellation prediction model.
 
 ### Stage 3 Files
-- `scripts/partB_neural_challenger.py`
-- `models/cancel_mlp.pt`
-- `reports/partB_neural_challenger.md`
-- `reports/partB_neural_training_history.csv`
+
+- `scripts/partB_neural_challenger.py` – PyTorch neural network training script.
+- `models/cancel_mlp.pt` – Saved neural network model.
+- `reports/partB_neural_challenger.md` – Neural network evaluation report.
+- `reports/partB_neural_training_history.csv` – Neural network training history.
+
+---
+
+# 6. Part C – Customer Intelligence
+
+Part C focuses on customer segmentation, anomaly detection and restaurant recommendations.
+
+## Task 1 – Customer Segmentation
+
+Applied K-Means clustering using four customer behaviour features:
+
+- Monthly orders.
+- Average order value.
+- Promotion usage share.
+- Late-night order share.
+
+K-Means was evaluated for K = 2 to 7 using WCSS and Dunn Index.
+
+**Selected K = 3**
+
+The selection was supported by the highest Dunn Index and a substantial WCSS reduction from K = 2 to K = 3.
+
+### Customer Segment Profiles
+
+| Segment | Customers | Business Name |
+|---|---:|---|
+| 0 | 338 | Late-Night Premium Customers |
+| 1 | 842 | Low-Frequency Budget Customers |
+| 2 | 620 | Frequent Deal Seekers |
+
+### Business Recommendations
+
+- **Late-Night Premium Customers:** Offer late-night restaurant bundles and premium delivery options.
+- **Low-Frequency Budget Customers:** Offer affordable combos and targeted incentives.
+- **Frequent Deal Seekers:** Provide personalised promotions and loyalty rewards.
+
+## Task 2 – PCA Analysis
+
+Principal Component Analysis was applied to the standardized customer features.
+
+| Metric | Result |
+|---|---:|
+| Total Components | 4 |
+| Components Required for 95% Variance | 3 |
+| PC1 Explained Variance | 53.41% |
+| PC2 Explained Variance | 40.46% |
+
+The first two principal components explain approximately 93.87% of the total variance.
+
+**PCA Limitation:** PCA is a linear dimensionality-reduction technique and may not capture nonlinear relationships. Its components combine original features, making them less directly interpretable.
+
+## Task 3 – Anomaly Detection
+
+Compared three anomaly detection methods:
+
+1. Z-score.
+2. Interquartile Range (IQR).
+3. Isolation Forest.
+
+Median imputation was applied before the Z-score and IQR calculations and before Isolation Forest model fitting.
+
+### Anomaly Detection Results
+
+| Method | Flagged Orders | Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| Z-score | 120 | 1.000 | 1.000 | 1.000 |
+| IQR | 156 | 0.769 | 1.000 | 0.870 |
+| Isolation Forest | 120 | 0.975 | 0.975 | 0.975 |
+
+## Task 4 – Isolation Forest Sensitivity Analysis
+
+Tested Isolation Forest with three contamination settings.
+
+| Contamination | Flagged Orders | Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| 0.005 | 60 | 1.000 | 0.500 | 0.667 |
+| 0.010 | 120 | 0.975 | 0.975 | 0.975 |
+| 0.020 | 240 | 0.500 | 1.000 | 0.667 |
+
+### Deployment Recommendation
+
+Z-score achieved perfect precision and recall on the labelled dataset. However, order-value skewness was high (10.4566), so Z-score performance should be revalidated on future data. Isolation Forest at 0.01 provides a useful multivariate alternative.
+
+## Task 5 – Restaurant Recommendation System
+
+Implemented item-based collaborative filtering using user-restaurant ratings.
+
+### Dataset Information
+
+| Metric | Result |
+|---|---:|
+| Users | 2,996 |
+| Restaurants | 80 |
+| Total Ratings | 19,694 |
+| Matrix Sparsity | 91.78% |
+| Training Split | 80% |
+| Testing Split | 20% |
+
+### Methodology
+
+- Random train-test split using seed 42.
+- User-based rating mean-centering.
+- Item-item cosine similarity.
+- Positive-similarity neighbours only.
+- Top 10 similar restaurants considered.
+- Similarity-weighted rating prediction.
+
+### Recommendation Model Performance
+
+| Model | Test RMSE |
+|---|---:|
+| Global Mean Baseline | 1.1751 |
+| Item-Based Collaborative Filtering | 1.0055 |
+
+The item-based recommendation model achieved lower RMSE than the global-mean baseline.
+
+### Top 5 Restaurant Recommendations
+
+| User ID | Recommended Restaurant IDs |
+|---|---|
+| 1 | 71, 58, 56, 46, 6 |
+| 2 | 42, 68, 10, 8, 59 |
+| 3 | 1, 11, 12, 13, 14 |
+
+---
+
+# 7. Data Dictionary – `data/orders.csv`
+
+| Column | Description |
+|---|---|
+| `order_id` | Unique order identifier. |
+| `customer_id` | Unique identifier of the customer. |
+| `restaurant_id` | Unique identifier of the restaurant. |
+| `order_ts` | Date and time when the order was placed. |
+| `city` | City where the order was placed. |
+| `items` | Number of items in the order. |
+| `order_value_inr` | Total order value in Indian Rupees. |
+| `distance_km` | Delivery distance in kilometres. |
+| `prep_time_min` | Restaurant preparation time in minutes. |
+| `rider_load` | Rider workload. |
+| `weather` | Weather condition during delivery. |
+| `payment_mode` | Payment method used by the customer. |
+| `promo_used` | Indicates whether a promotional offer was used. |
+| `delivery_time_min` | Delivery time in minutes. |
+| `cancelled` | Indicates whether the order was cancelled. |
+| `refund_issued` | Indicates whether a refund was issued. |
+
+---
+
+# 8. Other Project Files
+
+The following files support data generation, preprocessing, analysis, modelling and reporting.
+
+### Data Files – `data/`
+
+- `generate_data.py` – Generates synthetic project datasets.
+- `customers.csv` – Contains customer information and purchasing behaviour.
+- `restaurants.csv` – Contains restaurant information.
+- `orders.csv` – Contains raw order information.
+- `anomaly_truth.csv` – Contains reference order IDs labelled as anomalies.
+- `interactions.csv` – Contains user-restaurant rating interactions.
+- `tickets.csv` – Contains customer support ticket information.
+- `golden_set.json` – Contains the golden evaluation dataset.
+- `help_center.json` – Contains help centre information.
+
+### Source Files – `src/`
+
+- `cleaning.py` – Contains data cleaning and preprocessing functions.
+- `features.py` – Contains feature engineering functions.
+
+### Scripts – `scripts/`
+
+- `partA_clean_and_audit.py` – Performs data cleaning and generates audit reports.
+- `partA_statistical_analysis.py` – Performs statistical analysis.
+- `partB_cancel_risk.py` – Trains and evaluates cancellation classification models.
+- `partB_neural_challenger.py` – Builds and evaluates the PyTorch neural network.
+- `partC_customer_intelligence.py` – Performs customer segmentation, anomaly detection and restaurant recommendations.
+
+### Model Files – `models/`
+
+- `eta_pipeline.joblib` – Saved delivery time prediction pipeline.
+- `cancel_pipeline.joblib` – Saved cancellation risk classification pipeline.
+- `cancel_threshold.json` – Stores the selected cancellation decision threshold.
+- `cancel_mlp.pt` – Saved PyTorch neural network model.
+
+### Report Files – `reports/`
+
+- `partB_cancel_risk.md` – Cancellation risk analysis report.
+- `partB_neural_challenger.md` – Neural network evaluation report.
+- `partB_neural_training_history.csv` – Neural network training history.
+- `partC_customer_intelligence.md` – Customer intelligence analysis report.
+- `partC_kmeans_results.csv` – K-Means WCSS and Dunn Index results.
+- `partC_segment_profiles.csv` – Customer segment profiles.
+- `partC_pca_variance.csv` – PCA explained variance results.
+- `partC_pca_centroids.csv` – PCA segment centroids.
+- `partC_anomaly_comparison.csv` – Anomaly detection comparison results.
+- `partC_isolation_sensitivity.csv` – Isolation Forest sensitivity results.
+- `partC_item_similarity.csv` – Item-item similarity results.
+
+### Other Files
+
+- `requirements.txt` – Lists Python dependencies required by the project.
+- `tests/` – Contains project testing files.
+- `README.md` – Main project documentation.
+
+---
+
+# 9. Project Structure
+
+```text
+zomato-order-intelligence-platform/
+│
+├── data/
+│   ├── generate_data.py
+│   ├── customers.csv
+│   ├── restaurants.csv
+│   ├── orders.csv
+│   ├── anomaly_truth.csv
+│   ├── interactions.csv
+│   └── ...
+│
+├── src/
+│   ├── cleaning.py
+│   └── features.py
+│
+├── scripts/
+│   ├── partA_clean_and_audit.py
+│   ├── partA_statistical_analysis.py
+│   ├── partB_cancel_risk.py
+│   ├── partB_neural_challenger.py
+│   └── partC_customer_intelligence.py
+│
+├── models/
+│   ├── eta_pipeline.joblib
+│   ├── cancel_pipeline.joblib
+│   ├── cancel_threshold.json
+│   └── cancel_mlp.pt
+│
+├── reports/
+│   ├── partB_cancel_risk.md
+│   ├── partB_neural_challenger.md
+│   ├── partC_customer_intelligence.md
+│   └── ...
+│
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# 10. How to Run the Project
+
+### Step 1 – Clone the Repository
+
+```bash
+git clone https://github.com/vermaaryan1104-droid/zomato-order-intelligence-platform.git
+```
+
+### Step 2 – Open the Project Folder
+
+```bash
+cd zomato-order-intelligence-platform
+```
+
+### Step 3 – Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4 – Activate the Environment (Windows PowerShell)
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5 – Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6 – Run Part C Analysis
+
+```bash
+python -m scripts.partC_customer_intelligence
+```
+
+Other scripts can be executed using their corresponding Python module names.
+
+---
+
+# 11. Key Learning Outcomes
+
+Through this capstone project, I gained practical experience in:
+
+- Python programming.
+- Data cleaning and preprocessing.
+- Exploratory data analysis.
+- Statistical analysis and hypothesis testing.
+- Regression and classification.
+- Handling imbalanced datasets.
+- Model evaluation and threshold optimization.
+- Deep learning with PyTorch.
+- Customer segmentation using K-Means.
+- PCA and dimensionality reduction.
+- Anomaly detection.
+- Collaborative filtering and recommendation systems.
+- Git and GitHub version control.
+
+---
+
+# 12. Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | Zomato Order Intelligence Platform |
+| Project Type | Machine Learning Capstone Project |
+| Programming Language | Python |
+| Main Tools | Pandas, NumPy, Scikit-learn, PyTorch |
+| Repository | [GitHub Repository](https://github.com/vermaaryan1104-droid/zomato-order-intelligence-platform) |
+
+**GitHub:** [Zomato Order Intelligence Platform](https://github.com/vermaaryan1104-droid/zomato-order-intelligence-platform)
+
+---
+
+*This project demonstrates practical application of data analytics, machine learning, deep learning and recommendation systems to food delivery operations.*
