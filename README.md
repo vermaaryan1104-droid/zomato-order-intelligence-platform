@@ -515,3 +515,64 @@ Through this capstone project, I gained practical experience in:
 ---
 
 *This project demonstrates practical application of data analytics, machine learning, deep learning and recommendation systems to food delivery operations.*
+
+---
+
+# 13. Part D – Customer Support Assistant
+
+Part D builds a customer support assistant using ticket classification, document retrieval, policy-grounded answers and safety guardrails.
+
+### Technologies Used
+
+- Hugging Face Transformers and Sentence Transformers libraries.
+- ChromaDB for local vector storage.
+- BM25 for keyword retrieval.
+- Cross-encoder for document reranking.
+- Scikit-learn and Python for evaluation.
+
+### Ticket Triage
+
+- Zero-shot and few-shot prompt templates.
+- Six ticket categories.
+- Evaluation on the same 100 tickets using random state 42.
+- Deterministic keyword-based fallback used because the laptop has limited available memory.
+- Zero-shot accuracy: 70%.
+- Few-shot accuracy: 70%.
+- Invalid output rate: 0%.
+
+**Limitation:** The local language model was not loaded. The deterministic fallback does not measure the actual effect of prompt engineering.
+
+### Retrieval and RAG
+
+- 18 help-centre policy documents indexed in ChromaDB.
+- Dense retrieval, BM25, hybrid Reciprocal Rank Fusion and cross-encoder reranking.
+- Similarity threshold evaluation for out-of-scope questions.
+- Selected threshold: 0.30.
+- Combined correct behaviour: 83.33%.
+
+The answer fallback returns retrieved policy text rather than generating an answer with a language model.
+
+### Guardrails
+
+- Input prompt-injection detection.
+- Harmful-content handling.
+- Personal information masking.
+- Unapproved link removal.
+
+### Evaluation
+
+- Deterministic overlap-based answer judge.
+- Five evaluation dimensions: accuracy, groundedness, relevance, tone and safety.
+- Human evaluation of eight answers.
+
+### Part D Reports
+
+- `reports/partD_support_assistant.md`
+- `reports/partD_ticket_triage.md`
+- `reports/partD_retrieval_evaluation.md`
+- `reports/partD_threshold_evaluation.md`
+- `reports/partD_final_evaluation.md`
+
+### Important Limitation
+
+The assistant uses deterministic fallback components instead of a loaded local language model because of hardware memory limitations. These fallbacks are permitted by the project resource requirements. No paid or account-gated model API is used.

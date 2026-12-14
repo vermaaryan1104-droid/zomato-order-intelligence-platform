@@ -4,3 +4,5 @@ __pycache__/
 venv/
 .env
 *.zip
+# Part D - Local vector database
+chroma_db/
