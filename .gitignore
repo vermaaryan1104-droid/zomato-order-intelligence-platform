@@ -6,3 +6,19 @@ venv/
 *.zip
 # Part D - Local vector database
 chroma_db/
+# Part E - Logs and monitoring
+logs/
+*.jsonl
+
+# Python test and cache files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker
+.docker/
+
+# Local model and data caches
+.cache/
+requirements_backup.txt
+project_imports.txt

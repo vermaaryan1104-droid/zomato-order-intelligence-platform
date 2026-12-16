@@ -576,3 +576,197 @@ The answer fallback returns retrieved policy text rather than generating an answ
 ### Important Limitation
 
 The assistant uses deterministic fallback components instead of a loaded local language model because of hardware memory limitations. These fallbacks are permitted by the project resource requirements. No paid or account-gated model API is used.
+
+# 14. Part E – Model Serving, Monitoring and Responsible AI
+
+Part E prepares the machine learning models for local API serving and documents release validation, monitoring, drift detection, privacy, fairness and human oversight.
+
+## API Serving
+
+Implemented a FastAPI application with the following endpoints:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/` | GET | Application information |
+| `/health` | GET | Health check |
+| `/info` | GET | Model information |
+| `/predict/eta` | POST | Predict delivery time |
+| `/predict/cancel-risk` | POST | Predict cancellation risk |
+| `/support/ask` | POST | Customer support assistant |
+| `/monitoring` | GET | Monitoring metrics |
+
+Interactive API documentation is available at `http://127.0.0.1:8000/docs` when the application is running locally.
+
+## Release Validation
+
+- ETA and cancellation model release gates.
+- Feature and prediction validation.
+- Non-finite and constant-feature checks.
+- Deliberate failure simulation to verify release-gate behaviour.
+- API response and offline/API prediction parity tests.
+
+## Monitoring and Logging
+
+- JSONL prediction logs.
+- Prediction and error counters.
+- Cancellation flag monitoring.
+- P50, P95 and P99 latency measurements.
+- Privacy-minimized logs without raw request data or identifiers.
+
+## Data Drift Detection
+
+Monitored six numeric inputs and the weather category.
+
+Compared:
+1. Training data against the original test data.
+2. Training data against an intentionally shifted test dataset.
+
+Used Population Stability Index (PSI) and Kolmogorov–Smirnov (KS) statistics for drift analysis.
+
+## Responsible AI
+
+- City-level fairness evaluation.
+- Demographic parity difference.
+- Equal opportunity difference.
+- Selection ratio and 80% rule screening.
+- Privacy and data minimization.
+- ETA and cancellation model cards.
+- Documented technical decisions and risk register.
+- Human oversight and cancellation-risk review policy.
+
+## Part E Documentation
+
+- `reports/partE_serving_and_responsible_ai.md`
+- `docs/verification_log.md`
+- `docs/model_card_eta.md`
+- `docs/model_card_cancel_risk.md`
+- `docs/decisions.md`
+
+## Deployment Limitation
+
+Docker was unavailable in the development environment. Docker build and run verification were therefore not performed. The FastAPI application was tested locally using the available Python environment.
+
+## 15. Part E – Reproduction Instructions
+
+Run the following commands from the project root directory using an activated virtual environment.
+
+### Step 1 – Set Python import path (Windows PowerShell)
+
+```powershell
+$env:PYTHONPATH="."
+```
+
+Expected result: No output; PYTHONPATH is set for the current PowerShell session.
+
+### Step 2 – API checks
+
+```powershell
+python tests/api_checks.py
+```
+
+Expected result: `ALL API CHECKS PASSED.`
+
+### Step 3 – Monitoring checks
+
+```powershell
+python tests/monitoring_checks.py
+```
+
+Expected result:
+- `PASS: 200 prediction requests recorded.`
+- `PASS: 100 cancellation flags recorded.`
+- `PASS: No prediction errors.`
+- `PASS: Latency percentiles calculated.`
+### Step 4 – Normal release gates
+
+```powershell
+python mlops/pipeline_gates.py
+```
+
+Expected result: `ALL RELEASE GATES PASSED.`
+
+### Step 5 – Deliberate release-gate failure test
+
+```powershell
+python mlops/pipeline_gates.py --simulate-constant-feature
+```
+
+Expected result: The injected constant feature is detected, and the command reports `RELEASE GATES FAILED: 1 check(s) failed.` with exit code `1`. This is an intentional negative test.
+
+### Step 6 – Drift detection
+
+```powershell
+python mlops/drift.py
+```
+
+Expected result: Drift results are generated for the original and shifted test datasets and saved to `reports/partE_drift_results.csv`.
+
+### Step 7 – Verify drift results file
+
+```powershell
+Test-Path reports\partE_drift_results.csv
+```
+
+Expected result: `True`.
+
+### Running the FastAPI application
+
+Start the local API using:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open the interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+Stop the server with `Ctrl+C`.
+
+### Reproduction Notes
+
+- Monitoring results are based on simulated requests, not production traffic.
+- The deliberate release-gate failure is expected and demonstrates failure detection.
+- Docker build and run verification were not performed because Docker was unavailable in the development environment.
+- Hugging Face unauthenticated warnings may appear during model loading; they did not prevent the API tests from passing.
+
+### Free-Path and Deployment Choices
+
+| Component | Choice | Reason |
+|---|---|---|
+| Support language model | Deterministic fallback; no local generative LLM loaded | Limited laptop memory |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` | Local sentence embeddings |
+| Reranking model | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Local document reranking |
+| Vector database | Local ChromaDB | No paid hosted database |
+| Keyword retrieval | BM25 | Local keyword-based retrieval |
+| API deployment | Local FastAPI with Uvicorn | Docker was unavailable |
+| Model inference | Saved local scikit-learn pipelines | No paid inference API |
+
+### Updated Part E Project Structure
+
+```text
+app/
+    main.py
+    rag_support.py
+    ticket_triage.py
+
+docs/
+    decisions.md
+    model_card_eta.md
+    model_card_cancel_risk.md
+    verification_log.md
+
+mlops/
+    drift.py
+    monitoring.py
+    pipeline_gates.py
+
+tests/
+    api_checks.py
+    monitoring_checks.py
+
+reports/
+    partE_serving_and_responsible_ai.md
+    partE_drift_results.csv
+
+```

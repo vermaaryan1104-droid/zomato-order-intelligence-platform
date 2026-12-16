@@ -1,0 +1,15 @@
+comparison,feature,type,psi,ks_statistic,ks_pvalue,bins,drift_flag,drift_status
+train_vs_test,items,numeric,0.0007437917144460977,0.008047658862876284,0.9996196957539176,6,False,No drift
+train_vs_test,order_value_inr,numeric,0.0016764754187506264,0.013273411371237387,0.8861135851211139,10,False,No drift
+train_vs_test,distance_km,numeric,0.003085173723141038,0.014176842691299318,0.847073375807622,10,False,No drift
+train_vs_test,prep_time_min,numeric,0.0029712656980891766,0.014360506265292283,0.832381302490443,10,False,No drift
+train_vs_test,rider_load,numeric,0.0008990022588051164,0.0047686569240801835,0.999999999992189,5,False,No drift
+train_vs_test,promo_used,numeric,0.0,0.008047658862876172,0.9996196957539176,1,False,No drift
+train_vs_test,weather,categorical,0.0006816914029117119,,,4,False,No drift
+train_vs_shifted_test,items,numeric,0.0007437917144460977,0.008047658862876284,0.9996196957539176,6,False,No drift
+train_vs_shifted_test,order_value_inr,numeric,0.0016764754187506264,0.013273411371237387,0.8861135851211139,10,False,No drift
+train_vs_shifted_test,distance_km,numeric,9.536578302375435,0.6178446143052324,3.41e-321,10,True,Significant drift
+train_vs_shifted_test,prep_time_min,numeric,0.0029712656980891766,0.014360506265292283,0.832381302490443,10,False,No drift
+train_vs_shifted_test,rider_load,numeric,0.0008990022588051164,0.0047686569240801835,0.999999999992189,5,False,No drift
+train_vs_shifted_test,promo_used,numeric,0.0,0.008047658862876172,0.9996196957539176,1,False,No drift
+train_vs_shifted_test,weather,categorical,0.23255877846945983,,,4,True,Significant drift
