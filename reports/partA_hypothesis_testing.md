@@ -104,6 +104,6 @@ Interpretation: We are 95% confident that the population mean delivery time lies
 
 ## Type I and Type II Errors
 
-Type I error: Rejecting normality when the population distribution is actually normal.
+Type I error: Rejecting H0 (normality) when the population delivery-time distribution is actually normal.
 
-Type II error: Failing to reject normality when the population distribution is actually not normal.
+Type II error: Failing to reject H0 (normality) when the population delivery-time distribution is actually not normal.

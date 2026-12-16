@@ -79,8 +79,8 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as f:
     f.write("# Part A Data Cleaning Audit\n\n")
     f.write("| Stage | Rows | Missing Cells |\n")
     f.write("|---|---:|---:|\n")
-    f.write("| Raw data | 12400 | 1245 |\n")
-
+    raw_missing_cells = int(df.isna().sum().sum())
+    f.write(f"| Raw data | {len(df)} | {raw_missing_cells} |\n")
     for step in audit:
         f.write(
             f"| {step['step']} | {step['rows']} "

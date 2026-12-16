@@ -226,12 +226,12 @@ print(
 
 add("\n## Type I and Type II Errors")
 add(
-    "Type I error: Rejecting normality when the population "
-    "distribution is actually normal."
+    "Type I error: Rejecting H0 (normality) when the population "
+    "delivery-time distribution is actually normal."
 )
 add(
-    "Type II error: Failing to reject normality when the "
-    "population distribution is actually not normal."
+    "Type II error: Failing to reject H0 (normality) when the "
+    "population delivery-time distribution is actually not normal."
 )
 
 

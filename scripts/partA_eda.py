@@ -73,12 +73,21 @@ order_values_text = int(
 )
 
 # Timeliness
-dates = pd.to_datetime(
+date_text = raw["order_ts"].astype(str)
+
+dates_iso = pd.to_datetime(
     date_text,
-    format="mixed",
-    dayfirst=True,
+    format="%Y-%m-%d %H:%M",
     errors="coerce"
 )
+
+dates_dmy = pd.to_datetime(
+    date_text,
+    format="%d/%m/%Y %H:%M",
+    errors="coerce"
+)
+
+dates = dates_iso.fillna(dates_dmy)
 
 outside_window = int(
     (
@@ -114,7 +123,7 @@ report += f"""
 |---|---|---|
 | Accuracy | Items equal to zero or negative | {accuracy_items} rows |
 | Accuracy | Negative distances | {accuracy_distance} rows |
-| Completeness | Missing cells | {missing_cells} |
+| Completeness | Missing cells in raw dataset (including duplicates) | {missing_cells} |
 | Completeness | Text NA values | {text_na} |
 | Consistency | Dates in DD/MM/YYYY format | {mixed_date_formats} rows |
 | Consistency | City spelling/case differences | {city_inconsistencies} rows |

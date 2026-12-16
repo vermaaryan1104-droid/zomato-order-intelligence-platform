@@ -21,12 +21,12 @@
 |---|---|---|
 | Accuracy | Items equal to zero or negative | 25 rows |
 | Accuracy | Negative distances | 15 rows |
-| Completeness | Missing cells | 1491 |
+| Completeness | Missing cells in raw dataset (including duplicates) | 1491 |
 | Completeness | Text NA values | 0 |
 | Consistency | Dates in DD/MM/YYYY format | 2484 rows |
 | Consistency | City spelling/case differences | 1405 rows |
 | Consistency | Order values not convertible to numbers | 0 rows |
-| Timeliness | Dates outside expected window or invalid | 2679 rows |
+| Timeliness | Dates outside expected window or invalid | 0 rows |
 
 ## 4. Data Cleaning Actions and Their Impact
 
