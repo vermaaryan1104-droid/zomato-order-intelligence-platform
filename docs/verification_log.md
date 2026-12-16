@@ -1,5 +1,5 @@
 
-# Part E — Verification Log
+# Part E â€” Verification Log
 
 ## 1. API Verification
 
@@ -145,7 +145,7 @@ No significant drift was detected between training and normal test data.
 | Feature | PSI | Drift |
 |---|---:|---|
 | Distance | 9.536578 | Detected |
-| Weather | 0.431439 | Detected |
+| Weather | 0.232559 | Detected |
 | Items | 0.000744 | Not detected |
 | Order value | 0.001676 | Not detected |
 | Prep time | 0.002971 | Not detected |
@@ -208,7 +208,7 @@ Anonymisation removes identifying information so individuals cannot reasonably b
 ### Privacy decision
 
 The project uses no identifiers in prediction logs rather than pseudonymising them, because identifiers are not required for the monitoring metrics currently implemented.
-### Monitoring re-test � 16 December 2026
+### Monitoring re-test — 16 December 2026
 
 - Simulated requests: 200
 - Total predictions: 200
@@ -223,7 +223,7 @@ The project uses no identifiers in prediction logs rather than pseudonymising th
 All 200 simulated prediction requests completed successfully, so zero errors were expected. The support retrieval exception handler also calls `monitor.record_error()` when retrieval raises an exception.
 
 
-### Deliberate Failure � Exit Status
+### Deliberate Failure — Exit Status
 
 - Test command: `python mlops/pipeline_gates.py --simulate-constant-feature`
 - Injected issue: One constant ETA feature.
