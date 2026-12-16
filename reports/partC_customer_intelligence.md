@@ -33,10 +33,11 @@ K=3 was selected because WCSS decreases substantially from K=2 to K=3, with smal
 
 ### Customer Segment Profiles
 
-Segment	Customers	Monthly Orders	Average Order Value	Promo Share	Late-Night Share	Business Name	Recommended Action
-0	338	5.08	647.27	0.1501	0.4016	Late-Night Premium	Late-night bundles and premium delivery
-1	842	3.06	280.62	0.1008	0.0545	Low-Frequency Budget	Affordable combos and targeted incentives
-2	620	9.01	421.31	0.4508	0.0974	Frequent Deal Seekers	Personalised promotions and loyalty rewards
+| Segment | Customers | Monthly Orders | Average Order Value (₹) | Promo Share | Late-Night Share | Business Name |
+|---|---:|---:|---:|---:|---:|---|
+| 0 | 338 | 5.08 | 647.27 | 0.1501 | 0.4016 | Late-Night Premium |
+| 1 | 842 | 3.06 | 280.62 | 0.1008 | 0.0545 | Low-Frequency Budget |
+| 2 | 620 | 9.01 | 421.31 | 0.4508 | 0.0974 | Frequent Deal Seekers |
 ### Recommended Business Actions
 
 - **Segment 0:** Offer late-night restaurant bundles and premium delivery options.
@@ -146,22 +147,23 @@ The item-based model achieved lower RMSE (1.0055) than the global-mean baseline 
 
 The final recommendation model was refitted using all available interactions. Restaurants already rated by each user were excluded.
 
-User	Restaurant ID	Predicted Rating
-1	71	2.469076
-1	58	2.343936
-1	56	2.288605
-1	46	2.282392
-1	6	2.278685
-2	42	4.781524
-2	68	4.723649
-2	10	4.698831
-2	8	4.680101
-2	59	4.644614
-3	1	4.000000
-3	11	4.000000
-3	12	4.000000
-3	13	4.000000
-3	14	4.000000
+| User ID | Restaurant ID | Predicted Rating |
+|---:|---:|---:|
+| 1 | 71 | 2.469076 |
+| 1 | 58 | 2.343936 |
+| 1 | 56 | 2.288605 |
+| 1 | 46 | 2.282392 |
+| 1 | 6 | 2.278685 |
+| 2 | 42 | 4.781524 |
+| 2 | 68 | 4.723649 |
+| 2 | 10 | 4.698831 |
+| 2 | 8 | 4.680101 |
+| 2 | 59 | 4.644614 |
+| 3 | 1 | 4.000000 |
+| 3 | 11 | 4.000000 |
+| 3 | 12 | 4.000000 |
+| 3 | 13 | 4.000000 |
+| 3 | 14 | 4.000000 |
 For User 3, all five predicted ratings were 4.000000; ties were resolved using the smaller restaurant ID.
 
 ## 6. Conclusion
