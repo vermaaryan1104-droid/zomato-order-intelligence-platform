@@ -25,6 +25,8 @@ assert set(cleaned_df["city"].dropna().unique()) == {
 }, "City names are incorrect"
 
 assert cleaned_df["items"].ge(1).all(), "Invalid items found"
+assert pd.api.types.is_numeric_dtype(cleaned_df["order_value_inr"]), \
+    "Order value is not numeric"
 
 assert cleaned_df["distance_km"].dropna().gt(0).all(), "Invalid distance found"
 
@@ -79,7 +81,12 @@ with open("reports/partA_data_audit.md", "w", encoding="utf-8") as f:
     f.write("# Part A Data Cleaning Audit\n\n")
     f.write("| Stage | Rows | Missing Cells |\n")
     f.write("|---|---:|---:|\n")
-    raw_missing_cells = int(df.isna().sum().sum())
+    raw_missing_cells = int(
+    df[["distance_km", "prep_time_min", "rider_load", "weather"]]
+    .isna()
+    .sum()
+    .sum()
+    )
     f.write(f"| Raw data | {len(df)} | {raw_missing_cells} |\n")
     for step in audit:
         f.write(
