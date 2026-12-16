@@ -1,4 +1,4 @@
-# Part B – Cancellation Risk Classifier
+﻿# Part B â€“ Cancellation Risk Classifier
 
 ## Task 9: Framing and Imbalance Diagnostics
 
@@ -178,7 +178,78 @@ Pruning reduced the train-test gap by 0.8988 and improved test PR-AUC from 0.078
 The following rules were printed from the pruned tree, limited to depth 4:
 
 ```text
-PASTE THE PRUNED TREE RULES FROM YOUR TERMINAL OUTPUT HERE
+==========================
+|--- numeric__distance_km <= 1.52
+|   |--- categorical__payment_mode_cod <= 0.50
+|   |   |--- numeric__order_value_inr <= 0.02
+|   |   |   |--- numeric__distance_km <= 0.27
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__distance_km >  0.27
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.02
+|   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |--- numeric__distance_km <= 0.06
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__distance_km >  0.06
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |--- categorical__cuisine_Chinese <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__cuisine_Chinese >  0.50
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__payment_mode_cod >  0.50
+|   |   |--- numeric__order_value_inr <= 0.05
+|   |   |   |--- numeric__order_value_inr <= -0.10
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__order_value_inr >  -0.10
+|   |   |   |   |--- numeric__restaurant_order_frequency <= 1.10
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__restaurant_order_frequency >  1.10
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.05
+|   |   |   |--- numeric__distance_km <= 0.72
+|   |   |   |   |--- numeric__price_tier <= 0.75
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__price_tier >  0.75
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__distance_km >  0.72
+|   |   |   |   |--- class: 0
+|--- numeric__distance_km >  1.52
+|   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |--- numeric__order_value_inr <= -0.15
+|   |   |   |--- numeric__hour_cos <= -1.37
+|   |   |   |   |--- class: 0
+|   |   |   |--- numeric__hour_cos >  -1.37
+|   |   |   |   |--- numeric__order_value_inr <= -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__order_value_inr >  -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  -0.15
+|   |   |   |--- categorical__payment_mode_cod <= 0.50
+|   |   |   |   |--- numeric__hour_sin <= -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__hour_sin >  -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__payment_mode_cod >  0.50
+|   |   |   |   |--- numeric__restaurant_order_frequency <= -0.66
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- numeric__restaurant_order_frequency >  -0.66
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__weather_heavy_rain >  0.50
+|   |   |--- numeric__rating <= -0.17
+|   |   |   |--- class: 0
+|   |   |--- numeric__rating >  -0.17
+|   |   |   |--- class: 1
+
 ```
 
 The printed rules show how order distance, payment mode, order value, weather, restaurant frequency and other features contribute to cancellation predictions.
@@ -187,8 +258,8 @@ The printed rules show how order distance, payment mode, order value, weather, r
 
 ### 1. Business Cost Assumptions
 
-- False Negative (missed cancellation): ₹120
-- False Positive (incorrect cancellation alert): ₹15
+- False Negative (missed cancellation): â‚¹120
+- False Positive (incorrect cancellation alert): â‚¹15
 
 ### 2. Threshold Selection
 
@@ -196,7 +267,7 @@ Out-of-fold probabilities were generated using five-fold stratified cross-valida
 
 **Selected threshold: 0.10**
 
-Minimum training OOF cost: **₹6,256.79 per 1,000 orders**
+Minimum training OOF cost: **â‚¹6,256.79 per 1,000 orders**
 
 The threshold was selected using training OOF predictions only, without using test labels.
 
@@ -213,7 +284,7 @@ Confusion matrix:
 |---|---:|
 | Precision | 0.1824 |
 | Recall | 0.5032 |
-| Cost per 1,000 orders | ₹6,132.94 |
+| Cost per 1,000 orders | â‚¹6,132.94 |
 
 ### 4. Comparison with Standard Threshold (0.50)
 
@@ -223,11 +294,11 @@ Confusion matrix:
 | Recall | 0.5032 | 0.0382 |
 | False Negatives | 78 | 151 |
 | False Positives | 354 | 3 |
-| Cost per 1,000 orders | ₹6,132.94 | ₹7,594.06 |
+| Cost per 1,000 orders | â‚¹6,132.94 | â‚¹7,594.06 |
 
 ### 5. Conclusion
 
-The optimized threshold of 0.10 reduces the estimated test business cost by ₹1,461.12 per 1,000 orders compared with the standard threshold. It improves cancellation recall from 3.82% to 50.32%, although precision decreases because more completed orders are flagged.
+The optimized threshold of 0.10 reduces the estimated test business cost by â‚¹1,461.12 per 1,000 orders compared with the standard threshold. It improves cancellation recall from 3.82% to 50.32%, although precision decreases because more completed orders are flagged.
 
 The selected threshold is saved in `models/cancel_threshold.json`.
 
@@ -235,11 +306,11 @@ The selected threshold is saved in `models/cancel_threshold.json`.
 
 ### 1. Model Used
 
-XGBoost was fitted on the complete training dataset for tree-based SHAP explanations because Logistic Regression was selected as the best model by mean PR-AUC.
+XGBoost was fitted on the complete training dataset to provide separate tree-based SHAP explanations. These explanations describe the XGBoost model only; they do not explain the final deployed Logistic Regression model, which was selected based on the highest mean cross-validated PR-AUC.
 
 SHAP calculation completed successfully.
 
-- SHAP matrix shape: 2392 × 33
+- SHAP matrix shape: 2392 Ã— 33
 - Base value: 0.184371
 - SHAP additivity assertions: PASSED
 
