@@ -98,25 +98,55 @@ add(f"P-value: {result.pvalue:.6g}")
 add(f"Decision: {decision(result.pvalue)}")
 
 
+
 # ------------------------------------------------
 # TEST 3: DELIVERY TIME ACROSS FIVE CITIES
 # ------------------------------------------------
 
 print("\nTEST 3: COMPARISON ACROSS FIVE CITIES")
 
-city_groups = [
-    group["delivery_time_min"].to_numpy()
-    for _, group in df.groupby("city")
-]
+city_groups = []
+city_normality = {}
 
-if normal_clear and normal_rain:
+for city_name, group in df.groupby("city"):
+    city_values = group["delivery_time_min"]
+
+    # Random sample of up to 500 observations per city
+    sample = city_values.sample(
+        n=min(500, len(city_values)),
+        random_state=42
+    )
+
+    shapiro_result = stats.shapiro(sample)
+    is_normal = shapiro_result.pvalue >= ALPHA
+
+    city_groups.append(city_values.to_numpy())
+    city_normality[city_name] = {
+        "statistic": shapiro_result.statistic,
+        "pvalue": shapiro_result.pvalue,
+        "normal": is_normal
+    }
+
+    print(
+        f"{city_name}: Shapiro p-value = "
+        f"{shapiro_result.pvalue:.6g}"
+    )
+
+    print(
+        "Normality decision:",
+        "Fail to reject normality" if is_normal
+        else "Reject normality"
+    )
+
+# Select test based on normality within each city
+if all(result["normal"] for result in city_normality.values()):
     test_name_city = "One-way ANOVA"
     city_result = stats.f_oneway(*city_groups)
 else:
     test_name_city = "Kruskal-Wallis test"
     city_result = stats.kruskal(*city_groups)
 
-print("H0: Delivery time distributions are equal across cities.")
+print("\nH0: Delivery time distributions are equal across cities.")
 print("H1: At least one city differs.")
 print("Selected test:", test_name_city)
 print("Test statistic:", city_result.statistic)
@@ -124,6 +154,17 @@ print("P-value:", city_result.pvalue)
 print("Decision:", decision(city_result.pvalue))
 
 add("\n## Test 3: Comparison Across Five Cities")
+add("Normality was checked separately for each city using a Shapiro-Wilk sample of up to 500 observations.")
+
+for city_name, result in city_normality.items():
+    add(
+        f"{city_name}: Shapiro-Wilk statistic = "
+        f"{result['statistic']:.6f}, "
+        f"p-value = {result['pvalue']:.6g}, "
+        f"normality decision = "
+        f"{'Fail to reject normality' if result['normal'] else 'Reject normality'}"
+    )
+
 add("H0: Delivery time distributions are equal across cities.")
 add("H1: At least one city differs.")
 add(f"Selected test: {test_name_city}")

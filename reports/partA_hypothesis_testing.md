@@ -40,6 +40,18 @@ Decision: Reject H0: statistically significant result.
 
 ## Test 3: Comparison Across Five Cities
 
+Normality was checked separately for each city using a Shapiro-Wilk sample of up to 500 observations.
+
+Bengaluru: Shapiro-Wilk statistic = 0.967306, p-value = 4.11413e-09, normality decision = Reject normality
+
+Delhi: Shapiro-Wilk statistic = 0.972356, p-value = 4.15117e-08, normality decision = Reject normality
+
+Hyderabad: Shapiro-Wilk statistic = 0.982734, p-value = 1.17383e-05, normality decision = Reject normality
+
+Mumbai: Shapiro-Wilk statistic = 0.975618, p-value = 2.11193e-07, normality decision = Reject normality
+
+Pune: Shapiro-Wilk statistic = 0.960063, p-value = 2.12222e-10, normality decision = Reject normality
+
 H0: Delivery time distributions are equal across cities.
 
 H1: At least one city differs.

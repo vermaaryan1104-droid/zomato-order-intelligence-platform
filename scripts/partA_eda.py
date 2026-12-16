@@ -4,8 +4,11 @@ import numpy as np
 
 # 1. Load training data and original raw data
 train = pd.read_csv("data/train.csv")
-raw = pd.read_csv("data/orders.csv")
-
+raw = pd.read_csv(
+    "data/orders.csv",
+    keep_default_na=False,
+    na_values=[""]
+)
 print("TASK 7: EXPLORATORY DATA ANALYSIS")
 
 # 2. Skewness before and after log transformation
@@ -97,6 +100,7 @@ outside_window = int(
     ).sum()
 )
 
+
 # 5. Create Markdown report
 report = f"""# Task 7 - Exploratory Data Analysis
 
@@ -115,35 +119,43 @@ report = f"""# Task 7 - Exploratory Data Analysis
 
 for feature, coefficient in top_correlations.items():
     report += f"| {feature} | {coefficient:.6f} |\n"
-
 report += f"""
 ## 3. Data Quality Table
 
-| Dimension | Check | Finding |
-|---|---|---|
-| Accuracy | Items equal to zero or negative | {accuracy_items} rows |
-| Accuracy | Negative distances | {accuracy_distance} rows |
-| Completeness | Missing cells in raw dataset (including duplicates) | {missing_cells} |
-| Completeness | Text NA values | {text_na} |
-| Consistency | Dates in DD/MM/YYYY format | {mixed_date_formats} rows |
-| Consistency | City spelling/case differences | {city_inconsistencies} rows |
-| Consistency | Order values not convertible to numbers | {order_values_text} rows |
-| Timeliness | Dates outside expected window or invalid | {outside_window} rows |
-"""
+| Dimension | Defect | Affected rows/cells | Cleaning step |
+|---|---|---:|---|
+| Accuracy | Items equal to zero or negative | {accuracy_items} rows | Removed invalid item records |
+| Accuracy | Negative distances | {accuracy_distance} rows | Removed invalid distance records |
+| Completeness | Missing cells in raw dataset, including duplicates | {missing_cells} cells | Applied training-based imputation where required |
+| Completeness | Literal NA values | {text_na} rows | Converted NA text to missing values |
+| Consistency | Dates in DD/MM/YYYY format | {mixed_date_formats} rows | Parsed using explicit date formats |
+| Consistency | City spelling/case differences | {city_inconsistencies} rows | Standardised city names |
+| Consistency | Order values not convertible to numbers | {order_values_text} rows | Converted order values to numeric format |
+| Timeliness | Invalid or out-of-window dates | {outside_window} rows | Validated date range |
 
-report += """
-## 4. Data Cleaning Actions and Their Impact
+Note: Missing-cell counts and defect counts may overlap. Raw missing-cell counts include duplicate records.
+
+## 4. Data Cleaning Actions
 
 | Data Quality Issue | Cleaning Action |
 |---|---|
-| Duplicate orders | Removed duplicate records |
-| Missing values | Used training medians and modes for imputation |
-| Inconsistent text | Standardised text values |
-| Mixed date formats | Converted dates using explicit formats |
+| Duplicate orders | Removed exact duplicate records, keeping the first |
+| Missing values | Imputed numeric values using training medians and weather using training mode |
+| Inconsistent text | Stripped whitespace and standardised city and weather values |
+| Mixed date formats | Parsed dates using explicit formats |
 | Invalid distances | Removed negative distances |
 | Invalid item counts | Removed zero or negative items |
-| Invalid order values | Converted values into numeric format |
+| Order values | Converted INR text values into numeric format |
+
+## 5. Conclusion
+
+Log transformation reduced skewness in both delivery time and order value.
+Distance, preparation time and rider load were the three strongest numeric
+correlations with delivery time.
+
+Correlation does not establish causation.
 """
+
 with open("reports/partA_eda_report.md", "w", encoding="utf-8") as file:
     file.write(report)
 
