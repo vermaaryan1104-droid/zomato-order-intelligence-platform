@@ -10,7 +10,7 @@ from sentence_transformers import SentenceTransformer, CrossEncoder
 ROOT = Path(__file__).resolve().parents[1]
 HELP_PATH = ROOT / "data" / "help_center.json"
 GOLDEN_PATH = ROOT / "data" / "golden_set.json"
-DB_PATH = ROOT / "chroma_db"
+DB_PATH = ROOT / "chroma_store"
 REPORT_PATH = ROOT / "reports" / "partD_retrieval_evaluation.md"
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"

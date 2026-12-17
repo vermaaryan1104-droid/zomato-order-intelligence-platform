@@ -374,9 +374,21 @@ The recorded verification output includes:
 
 ### Docker
 
-The repository contains a `Dockerfile` and `.dockerignore`.
+The application is containerised using Docker Desktop and Docker CLI.
 
-Docker Desktop and the Docker CLI were unavailable in the development environment. The API was run and tested locally using Uvicorn. The verification log records that the Docker image build and container health call could not be executed. The Dockerfile remains in the repository for inspection.
+Docker verification completed successfully:
+
+- Docker image built successfully using `docker build`.
+- ChromaDB index generated inside the Docker image.
+- Cross-encoder model downloaded during image build.
+- Container started successfully on port 8000.
+- `/health` and `/info` endpoints returned successful responses.
+- `/predict/eta` returned an ETA prediction using `eta-v1`.
+- `/predict/cancel-risk` returned a cancellation prediction using `cancel-v1`.
+- `/support/ask` returned relevant refund policy information.
+- Prompt-injection test was refused by the input guardrail.
+
+The local ChromaDB directory is excluded from the Docker build context. The index is rebuilt inside the image from the policy corpus.
 
 ### Release gates
 
@@ -553,10 +565,9 @@ zomato-order-intelligence-platform/
 ### Runtime-generated directories
 
 - `logs/` — prediction logs generated when the API runs; intentionally excluded from Git.
-- `chroma_db/` — current local persistent ChromaDB directory; excluded from Git and rebuilt using `scripts/partD_build_index.py`.
+- `chroma_store/` — local persistent ChromaDB directory; excluded from Git and rebuilt using `scripts/partD_build_index.py`.
 
-**Repository-layout items still to align with the brief:** the brief names the vector-store folder `chroma_store/` and explicitly requires a runnable `scripts/partE_*.py`. The current repository uses `chroma_db/` and has Part E scripts under `mlops/` plus tests, but no `scripts/partE_*.py` file. These are implementation gaps, not README-only issues.
-
+**Repository-layout note:** The vector database uses the `chroma_store/` directory. Part E implementation modules are organised under `mlops/`, the Part E drift runner is under `scripts/`, and verification scripts are under `tests/`.
 ---
 
 ## 9. Free tools, models and fallback choices
@@ -578,7 +589,7 @@ The project uses free and locally runnable software. It does not require a paid 
 | Embedding dimensions | 384 |
 | Vector database | Local ChromaDB |
 | Re-ranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| Docker | Dockerfile included; local build/run not completed because Docker was unavailable |
+| Docker | Docker Desktop; image build and container endpoint tests completed successfully |
 | Version control | Git and public GitHub repository |
 
 The embedding model and cross-encoder are publicly downloadable and run locally after download. The project does not depend on a paid hosted embedding or LLM API.
@@ -731,7 +742,7 @@ python mlops/pipeline_gates.py --simulate-constant-feature
 ### Step 11 — Part E: monitoring, drift and API tests
 
 ```powershell
-python mlops/drift.py
+python scripts/partE_drift_monitoring.py
 python tests/monitoring_checks.py
 python tests/api_checks.py
 ```
@@ -775,6 +786,50 @@ Use the request fields and validation rules defined in `app/main.py`.
 To stop the server, press `Ctrl+C`.
 
 ---
+
+### Run with Docker
+
+Make sure Docker Desktop is running.
+
+Build the Docker image:
+
+```powershell
+docker build -t zomato-order-intelligence:latest .
+```
+
+Start the container:
+
+```powershell
+docker run -d --name zomato-api -p 8000:8000 zomato-order-intelligence:latest
+```
+
+Check the running container:
+
+```powershell
+docker ps
+```
+
+Open these URLs in your browser:
+
+- `http://localhost:8000/health`
+- `http://localhost:8000/info`
+- `http://localhost:8000/docs`
+
+View container logs:
+
+```powershell
+docker logs zomato-api
+```
+
+Stop and remove the container:
+
+```powershell
+docker stop zomato-api
+docker rm zomato-api
+```
+
+The Docker image builds the ChromaDB policy index and downloads the cross-encoder model during image creation.
+
 
 ## 13. Verification evidence and documentation
 

@@ -8,4 +8,4 @@ logs/
 *.jsonl
 .pytest_cache/
 .cache/
-chroma_db/
+chroma_store/

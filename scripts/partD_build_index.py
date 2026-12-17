@@ -9,7 +9,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "help_center.json"
-DB_PATH = ROOT / "chroma_db"
+DB_PATH = ROOT / "chroma_store"
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 COLLECTION_NAME = "zomato_help_center"

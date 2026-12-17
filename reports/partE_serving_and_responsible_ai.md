@@ -115,21 +115,140 @@ The privacy review was extended to include source datasets, derived datasets, an
 
 #### Additional source and derived data files
 
-| File | Fields / content | Classification | Privacy consideration |
-|---|---|---|---|
-| `oos_questions.json` | question | Non-identifying in inspected sample; potentially identifying free text | Review future questions for personal details |
-| `orders_cleaned.csv` | Same fields as orders.csv | Same classifications as orders.csv | Retains direct identifiers and transaction details |
-| `train.csv`, `test.csv` | Order fields and is_value_outlier | Direct identifiers and quasi-identifiers retained | Restrict access to model datasets |
-| `train_imputed.csv`, `test_imputed.csv` | Imputed order fields and is_value_outlier | Direct identifiers and quasi-identifiers retained | Imputation does not remove identifiers |
-| `city_late_delivery_percentage.csv` | city, percentage_above_60 | Non-identifying aggregate data | Small groups may require additional review |
-| `city_weather_summary.csv` | city, weather, mean_delivery_time_min, order_count, cancellation_rate | Non-identifying aggregate data | Avoid exposing small group counts |
-| `cleaning_audit.csv` | step, rows, missing_cells, missing_by_column | Non-identifying operational metadata | Contains data-quality statistics |
-| `missing_values.csv` | Column names and missing-value counts | Non-identifying aggregate metadata | Does not contain individual records |
-| `statistical_summary.csv` | Statistical summaries of dataset columns | Potentially identifying derived statistics | Includes statistics for identifier and timestamp fields |
-| `partB_*.csv` | Model experiments, features, validation metrics and residuals | Generally non-identifying model evaluation data | Review any future record-level outputs |
-| `partC_*.csv` | Clustering, anomaly, similarity and segment results | Derived analytical data | Restaurant and customer segment references require access controls |
-| `partE_drift_results.csv` | Feature, PSI, KS statistics and drift status | Non-identifying model-monitoring data | Contains aggregate model-monitoring results |
+#### Complete source and derived data-file coverage
 
+The following inventory was generated from the actual headers of every CSV and JSON file in the `data/` directory. Every field is classified individually.
+
+Classification:
+- **Direct identifier:** Identifies an order, customer, user, restaurant or record.
+- **Quasi-identifier:** May contribute to identification when combined with other information.
+- **Non-identifying:** Does not directly identify an individual or entity in this synthetic project context.
+
+**1. `anomaly_truth.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| order_id | Direct identifier | Links to an individual order |
+
+**2. `customers.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| customer_id | Direct identifier | Identifies a customer record |
+| city | Quasi-identifier | Location information |
+| monthly_orders | Non-identifying | Aggregated behaviour |
+| avg_order_value_inr | Non-identifying | Spending summary |
+| promo_share | Non-identifying | Aggregated promotion behaviour |
+| late_night_share | Non-identifying | Aggregated ordering behaviour |
+
+**3. `golden_set.json`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| question | Quasi-identifier | Free text may contain identifying details |
+| expected_doc_id | Non-identifying | Policy document reference |
+
+**4. `help_center.json`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| doc_id | Non-identifying | Synthetic policy reference |
+| text | Non-identifying | Synthetic policy content; review any future user-provided text |
+
+**5. `interactions.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| user_id | Direct identifier | Identifies a user record |
+| restaurant_id | Direct identifier | Identifies a restaurant record |
+| rating | Non-identifying | Rating value |
+
+**6. `oos_questions.json`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| question | Quasi-identifier | Free text may contain identifying details |
+
+**7. `orders.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| order_id | Direct identifier | Identifies an order |
+| customer_id | Direct identifier | Identifies a customer |
+| restaurant_id | Direct identifier | Identifies a restaurant |
+| order_ts | Quasi-identifier | Transaction timing |
+| city | Quasi-identifier | Location information |
+| items | Non-identifying | Order quantity |
+| order_value_inr | Non-identifying | Transaction amount |
+| distance_km | Non-identifying | Delivery distance |
+| prep_time_min | Non-identifying | Preparation duration |
+| rider_load | Non-identifying | Operational workload |
+| weather | Non-identifying | Weather category |
+| payment_mode | Quasi-identifier | May contribute to transaction linkage |
+| promo_used | Non-identifying | Promotion indicator |
+| delivery_time_min | Non-identifying | Delivery duration |
+| cancelled | Non-identifying | Order outcome |
+| refund_issued | Non-identifying | Refund outcome |
+
+**8. `orders_cleaned.csv`**
+
+Contains the same 16 fields and classifications as `orders.csv`. Cleaning does not remove the order, customer or restaurant identifiers.
+
+**9. `restaurants.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| restaurant_id | Direct identifier | Identifies a restaurant |
+| cuisine | Non-identifying | Restaurant category |
+| rating | Non-identifying | Rating statistic |
+| avg_prep_min | Non-identifying | Operational statistic |
+| price_tier | Non-identifying | Price category |
+
+**10. `test.csv` and `train.csv`**
+
+Both files contain the following 17 fields:
+
+| Field | Classification | Reason |
+|---|---|---|
+| order_id | Direct identifier | Identifies an order |
+| customer_id | Direct identifier | Identifies a customer |
+| restaurant_id | Direct identifier | Identifies a restaurant |
+| order_ts | Quasi-identifier | Transaction timing |
+| city | Quasi-identifier | Location information |
+| items | Non-identifying | Order quantity |
+| order_value_inr | Non-identifying | Transaction amount |
+| distance_km | Non-identifying | Delivery distance |
+| prep_time_min | Non-identifying | Preparation duration |
+| rider_load | Non-identifying | Operational workload |
+| weather | Non-identifying | Weather category |
+| payment_mode | Quasi-identifier | May contribute to transaction linkage |
+| promo_used | Non-identifying | Promotion indicator |
+| delivery_time_min | Non-identifying | Delivery duration |
+| cancelled | Non-identifying | Order outcome |
+| refund_issued | Non-identifying | Refund outcome |
+| is_value_outlier | Non-identifying | Derived outlier flag |
+
+**11. `test_imputed.csv` and `train_imputed.csv`**
+
+Both files contain the same 17 fields and classifications as `test.csv` and `train.csv`. Imputation does not remove identifiers or quasi-identifiers.
+
+**12. `tickets.csv`**
+
+| Field | Classification | Reason |
+|---|---|---|
+| ticket_id | Direct identifier | Identifies a support ticket |
+| text | Quasi-identifier | Free text may contain personal information |
+| category | Non-identifying | Support category |
+
+### Coverage summary
+
+| File group | Number of files | Coverage |
+|---|---:|---|
+| Source CSV and JSON files | 9 | Every listed field classified |
+| Cleaned and split order datasets | 5 | Every listed field classified |
+| **Total** | **14** | **Complete header inventory** |
+
+This audit classifies field types based on their intended meaning. It does not establish that every record is free of personal information. Free-text fields, timestamps and combinations of fields require continued review.
 #### Prediction log review
 
 The inspected `logs/predictions.jsonl` records contain:

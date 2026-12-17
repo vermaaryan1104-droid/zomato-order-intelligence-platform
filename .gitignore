@@ -5,7 +5,7 @@ venv/
 .env
 *.zip
 # Part D - Local vector database
-chroma_db/
+chroma_store/
 # Part E - Logs and monitoring
 logs/
 *.jsonl

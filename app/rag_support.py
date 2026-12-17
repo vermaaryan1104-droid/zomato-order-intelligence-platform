@@ -9,7 +9,7 @@ from sentence_transformers import SentenceTransformer, CrossEncoder
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DB_PATH = ROOT / "chroma_db"
+DB_PATH = ROOT / "chroma_store"
 HELP_PATH = ROOT / "data" / "help_center.json"
 PROMPT_PATH = ROOT / "prompts" / "rag_answer.txt"
 
