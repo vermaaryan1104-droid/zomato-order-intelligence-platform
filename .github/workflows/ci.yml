@@ -30,6 +30,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-deploy.txt
 
+      - name: Build persistent RAG index
+        run: python scripts/partD_build_index.py
+
       - name: Compile project modules
         run: python -m compileall -q app guardrails mlops scripts tests
 
