@@ -1,0 +1,74 @@
+﻿
+PRUNED DECISION TREE RULES
+==========================
+|--- numeric__distance_km <= 1.52
+|   |--- categorical__payment_mode_cod <= 0.50
+|   |   |--- numeric__order_value_inr <= 0.02
+|   |   |   |--- numeric__distance_km <= 0.27
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__distance_km >  0.27
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.02
+|   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |--- numeric__distance_km <= 0.06
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__distance_km >  0.06
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |--- categorical__cuisine_Chinese <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__cuisine_Chinese >  0.50
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__payment_mode_cod >  0.50
+|   |   |--- numeric__order_value_inr <= 0.05
+|   |   |   |--- numeric__order_value_inr <= -0.10
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__order_value_inr >  -0.10
+|   |   |   |   |--- numeric__restaurant_order_frequency <= 1.10
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__restaurant_order_frequency >  1.10
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.05
+|   |   |   |--- numeric__distance_km <= 0.72
+|   |   |   |   |--- numeric__price_tier <= 0.75
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__price_tier >  0.75
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__distance_km >  0.72
+|   |   |   |   |--- class: 0
+|--- numeric__distance_km >  1.52
+|   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |--- numeric__order_value_inr <= -0.15
+|   |   |   |--- numeric__hour_cos <= -1.37
+|   |   |   |   |--- class: 0
+|   |   |   |--- numeric__hour_cos >  -1.37
+|   |   |   |   |--- numeric__order_value_inr <= -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__order_value_inr >  -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  -0.15
+|   |   |   |--- categorical__payment_mode_cod <= 0.50
+|   |   |   |   |--- numeric__hour_sin <= -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__hour_sin >  -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__payment_mode_cod >  0.50
+|   |   |   |   |--- numeric__restaurant_order_frequency <= -0.66
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- numeric__restaurant_order_frequency >  -0.66
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__weather_heavy_rain >  0.50
+|   |   |--- numeric__rating <= -0.17
+|   |   |   |--- class: 0
+|   |   |--- numeric__rating >  -0.17
+|   |   |   |--- class: 1
+
