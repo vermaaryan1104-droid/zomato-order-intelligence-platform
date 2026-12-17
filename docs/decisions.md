@@ -14,9 +14,10 @@
 - **Consequence:** Logs support monitoring without storing customer IDs, restaurant IDs, or raw request data.
 
 ### Decision 3: API Deployment
-- **Context:** Docker was not available in the development environment.
-- **Decision:** Provide a FastAPI application and document the Docker limitation.
-- **Consequence:** API checks can be performed locally, but Docker build and container execution remain unverified.
+- **Context:** The FastAPI application needs a reproducible deployment environment.
+- **Decision:** Package the API in a Docker image using Docker Desktop and the Docker CLI. Generate the ChromaDB policy index and download the cross-encoder model during image build.
+- **Verification:** The Docker image built successfully, the `zomato-api` container started on port 8000, and the `/health` and `/info` endpoints returned successful responses.
+- **Consequence:** The containerised API can be run locally with Docker. Prediction and support routes still require explicit container-level request verification before claiming complete Docker endpoint coverage.
 
 ### Decision 4: Human Oversight
 - **Context:** Model predictions can be wrong and may differ across cities.
