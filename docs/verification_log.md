@@ -232,3 +232,18 @@ All 200 simulated prediction requests completed successfully, so zero errors wer
 - Process exit code: 1 (non-zero, as expected).
 - Original model files and datasets were not modified.
 
+### Monitoring re-test — 17 December 2026
+
+- Simulated requests: 200
+- Total predictions: 200
+- Total errors: 0
+- Cancellation observations: 100
+- Cancellation flagged share: 0.22 (22%)
+- P50 latency: 30.364 ms
+- P95 latency: 58.248 ms
+- P99 latency: 80.281 ms
+- Result: PASS
+
+All 200 simulated prediction requests completed successfully.
+No prediction errors were recorded. Latency percentiles were calculated
+successfully by the monitoring endpoint.
