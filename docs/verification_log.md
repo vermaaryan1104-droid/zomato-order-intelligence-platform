@@ -247,3 +247,37 @@ All 200 simulated prediction requests completed successfully, so zero errors wer
 All 200 simulated prediction requests completed successfully.
 No prediction errors were recorded. Latency percentiles were calculated
 successfully by the monitoring endpoint.
+
+## 8. Persistent Vector Database and RAG Verification
+
+### Persistent database
+
+- Database directory: `chroma_db`
+- Client: `chromadb.PersistentClient`
+- Collection: `zomato_help_center`
+- Stored document count: 18
+- Result: PASS
+
+### Retrieval verification
+
+- Relevant refund question retrieved document `ZPOL-RF-03`.
+- Dense retrieval, BM25 retrieval, RRF fusion and cross-encoder reranking completed.
+- Final answer returned the retrieved policy context.
+- Result: PASS
+
+### Refusal verification
+
+- Unrelated question: `What is the capital of France?`
+- Expected response: `I don't have information about that. Please contact support.`
+- Actual response matched expected response.
+- Result: PASS
+
+### API regression test
+
+Command: `python tests/api_checks.py`
+
+- API endpoints returned HTTP 200.
+- Five ETA and cancellation predictions matched offline predictions within 1e-9.
+- Invalid input returned HTTP 422.
+- Prompt injection attempt was refused.
+- Final result: ALL API CHECKS PASSED.
