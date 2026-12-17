@@ -18,8 +18,7 @@ CONSTRAINTS:
 - Do not create new categories.
 - Do not provide explanations.
 - Do not include additional JSON keys.
-- If the ticket does not clearly match another category, select OTHER.
-
+- If the ticket is unclear, select the closest matching category from the six allowed labels.
 OUTPUT FORMAT:
 Return valid JSON with exactly one key named "category".
 
