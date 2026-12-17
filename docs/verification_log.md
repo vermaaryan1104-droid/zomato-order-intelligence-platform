@@ -315,3 +315,13 @@ Command: `python tests/api_checks.py`
 - Invalid input returned HTTP 422.
 - Prompt injection attempt was refused.
 - Final result: ALL API CHECKS PASSED.
+
+## Docker API endpoint verification — 17 December 2026
+
+The running container `zomato-api` was tested through the host-mapped API at `http://localhost:8000`.
+
+- `POST /predict/eta`: PASS. Test order returned `eta_minutes=53.52743566158772`, model version `eta-v1`.
+- `POST /predict/cancel-risk`: PASS. Test order returned `cancel_probability=0.03628040594031903`, `flag=false`, threshold `0.1`, model version `cancel-v1`.
+- `POST /support/ask`: PASS. Refund-policy question retrieved `ZPOL-RF-03` and returned policy context stating a cancellation after preparation starts receives a refund of at most 50 percent.
+
+All three tested Docker application endpoints returned successful responses. These manual checks are separate from the GitHub Actions CI workflow.
