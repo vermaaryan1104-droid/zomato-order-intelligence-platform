@@ -37,13 +37,47 @@ ALL API CHECKS PASSED.
 
 ## 2. Docker Verification
 
-Docker was unavailable in the development environment.
-- Docker CLI: Not installed.
-- Docker Desktop: Not installed.
-- Docker build and run: Not performed.
-- Container health check: Not performed.
+Docker Desktop and Docker CLI were installed and used successfully on Windows with the WSL 2 backend.
 
-Docker verification was skipped because Docker was unavailable.
+### Image build
+
+Command:
+`docker build -t zomato-order-intelligence:latest .`
+
+Result: **PASS**
+- Docker image build completed successfully.
+- The ChromaDB policy index was generated inside the image using `scripts/partD_build_index.py`.
+- The cross-encoder model was downloaded during image build.
+
+### Container startup
+
+Command:
+`docker run -d --name zomato-api -p 8000:8000 zomato-order-intelligence:latest`
+
+Result: **PASS**
+- Container name: `zomato-api`.
+- Container was shown as running by `docker ps`.
+- Port mapping: host port 8000 to container port 8000.
+- Uvicorn reported successful application startup.
+
+### Container endpoint checks
+
+Verified in the browser:
+- `GET http://localhost:8000/health` returned `{"status":"ok"}`.
+- `GET http://localhost:8000/info` returned the ETA and cancellation model versions and feature lists.
+
+**Scope note:** Docker prediction endpoints (`/predict/eta`, `/predict/cancel-risk`) and the support endpoint (`/support/ask`) still require direct container-level request tests. The local TestClient API regression tests are recorded separately and do not by themselves prove those routes were tested through the running container.
+
+### Useful Docker commands
+
+```powershell
+docker ps
+docker logs zomato-api
+docker stop zomato-api
+docker rm zomato-api
+```
+
+The local ChromaDB folder is excluded from the Docker build context. The image creates its own persistent index from `data/help_center.json` during the build.
 
 ## 3. Model Release Gates
 
@@ -252,7 +286,7 @@ successfully by the monitoring endpoint.
 
 ### Persistent database
 
-- Database directory: `chroma_db`
+- Database directory: `chroma_store`
 - Client: `chromadb.PersistentClient`
 - Collection: `zomato_help_center`
 - Stored document count: 18
