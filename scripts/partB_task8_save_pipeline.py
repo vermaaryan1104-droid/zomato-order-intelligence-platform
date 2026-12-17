@@ -58,7 +58,7 @@ preprocessor = ColumnTransformer([
 
 # Final ETA pipeline using Task 6 best parameters
 eta_pipeline = Pipeline([
-    ("features", FunctionTransformer(
+    ("build_features", FunctionTransformer(
         build_features,
         kw_args={"freq_counts": freq_counts},
         validate=False

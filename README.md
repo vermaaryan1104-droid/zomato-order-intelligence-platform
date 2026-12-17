@@ -512,6 +512,8 @@ zomato-order-intelligence-platform/
 │   ├── partD_test_rag.py
 │   ├── partD_threshold_evaluation.py
 │   ├── partD_ticket_triage.py
+│   ├── partE_drift_monitoring.py
+│   ├── partE_fairness_audit.py
 │   └── part_a_inspect.py
 │
 ├── reports/
@@ -743,6 +745,7 @@ python mlops/pipeline_gates.py --simulate-constant-feature
 
 ```powershell
 python scripts/partE_drift_monitoring.py
+python scripts/partE_fairness_audit.py
 python tests/monitoring_checks.py
 python tests/api_checks.py
 ```
@@ -853,8 +856,9 @@ The Docker image builds the ChromaDB policy index and downloads the cross-encode
 | `reports/partD_final_evaluation.md` | Final assistant evaluation |
 | `reports/partE_serving_and_responsible_ai.md` | Serving, monitoring, drift, fairness, privacy and oversight |
 | `reports/partE_drift_results.csv` | Drift evaluation data |
+| `reports/partE_city_fairness.csv` | City-level fairness metrics |
+| `reports/partE_fairness_summary.json` | Overall fairness summary |
 | `experiments/experiment_log.csv` | Experiment history |
-
 Runtime logs and the local vector database are generated locally and intentionally excluded from Git.
 
 ---

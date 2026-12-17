@@ -155,7 +155,7 @@ preprocessor = make_preprocessor(drop_first=True)
 
 # Default logistic regression
 default_model = Pipeline([
-    ("feature_builder", feature_builder),
+    ("build_features", feature_builder),
     ("preprocessing", preprocessor),
     ("model", LogisticRegression(max_iter=1000))
 ])
@@ -181,7 +181,7 @@ print("F1-score:", round(f1_score(y_test, default_predictions, zero_division=0),
 # TASK 11: Class-weighted Logistic Regression
 
 balanced_model = Pipeline([
-    ("feature_builder", feature_builder),
+    ("build_features", feature_builder),
     ("preprocessing", make_preprocessor(drop_first=True)),
     ("model", LogisticRegression(
         max_iter=1000,
@@ -770,7 +770,7 @@ import os
 
 # Create final pipeline using the selected Logistic Regression model
 final_cancel_pipeline = Pipeline([
-    ("feature_builder", feature_builder),
+    ("build_features", feature_builder),
     ("preprocessing", make_preprocessor(drop_first=True)),
     ("model", LogisticRegression(max_iter=1000))
 ])

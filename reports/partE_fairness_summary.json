@@ -1,0 +1,7 @@
+{
+    "threshold": 0.1,
+    "demographic_parity_difference": 0.08126984126984127,
+    "equal_opportunity_difference": 0.20605550883095042,
+    "selection_ratio": 0.6502732240437159,
+    "80_percent_rule_flagged": true
+}
