@@ -16,8 +16,8 @@
 ### Decision 3: API Deployment
 - **Context:** The FastAPI application needs a reproducible deployment environment.
 - **Decision:** Package the API in a Docker image using Docker Desktop and the Docker CLI. Generate the ChromaDB policy index and download the cross-encoder model during image build.
-- **Verification:** The Docker image built successfully, the `zomato-api` container started on port 8000, and the `/health` and `/info` endpoints returned successful responses.
-- **Consequence:** The containerised API can be run locally with Docker. Prediction and support routes still require explicit container-level request verification before claiming complete Docker endpoint coverage.
+- **Verification:** The Docker image built successfully, the `zomato-api` container started on port 8000, and `/health`, `/info`, `POST /predict/eta`, `POST /predict/cancel-risk`, and `POST /support/ask` returned successful responses. The three application routes were tested with representative requests on 17 December 2026.
+- **Consequence:** The containerised API and its prediction and support routes have been manually verified locally. GitHub Actions separately runs the automated regression and monitoring checks.
 
 ### Decision 4: Human Oversight
 - **Context:** Model predictions can be wrong and may differ across cities.
