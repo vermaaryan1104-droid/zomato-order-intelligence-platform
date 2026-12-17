@@ -109,6 +109,48 @@ Customer IDs, order IDs, restaurant IDs, raw request bodies and support question
 
 Free-text support messages may contain personal information. They should be handled carefully and should not be copied into prediction logs. Field classifications are based on the intended meaning of the generated fields; combinations of otherwise non-identifying fields may still create privacy risks.
 
+### 1.4 Extended data-file coverage
+
+The privacy review was extended to include source datasets, derived datasets, analytical reports and prediction logs.
+
+#### Additional source and derived data files
+
+| File | Fields / content | Classification | Privacy consideration |
+|---|---|---|---|
+| `oos_questions.json` | question | Non-identifying in inspected sample; potentially identifying free text | Review future questions for personal details |
+| `orders_cleaned.csv` | Same fields as orders.csv | Same classifications as orders.csv | Retains direct identifiers and transaction details |
+| `train.csv`, `test.csv` | Order fields and is_value_outlier | Direct identifiers and quasi-identifiers retained | Restrict access to model datasets |
+| `train_imputed.csv`, `test_imputed.csv` | Imputed order fields and is_value_outlier | Direct identifiers and quasi-identifiers retained | Imputation does not remove identifiers |
+| `city_late_delivery_percentage.csv` | city, percentage_above_60 | Non-identifying aggregate data | Small groups may require additional review |
+| `city_weather_summary.csv` | city, weather, mean_delivery_time_min, order_count, cancellation_rate | Non-identifying aggregate data | Avoid exposing small group counts |
+| `cleaning_audit.csv` | step, rows, missing_cells, missing_by_column | Non-identifying operational metadata | Contains data-quality statistics |
+| `missing_values.csv` | Column names and missing-value counts | Non-identifying aggregate metadata | Does not contain individual records |
+| `statistical_summary.csv` | Statistical summaries of dataset columns | Potentially identifying derived statistics | Includes statistics for identifier and timestamp fields |
+| `partB_*.csv` | Model experiments, features, validation metrics and residuals | Generally non-identifying model evaluation data | Review any future record-level outputs |
+| `partC_*.csv` | Clustering, anomaly, similarity and segment results | Derived analytical data | Restaurant and customer segment references require access controls |
+| `partE_drift_results.csv` | Feature, PSI, KS statistics and drift status | Non-identifying model-monitoring data | Contains aggregate model-monitoring results |
+
+#### Prediction log review
+
+The inspected `logs/predictions.jsonl` records contain:
+
+- `timestamp` — Quasi-identifier.
+- `model_version` — Non-identifying.
+- `endpoint` — Non-identifying.
+- `prediction` — Non-identifying.
+- `confidence` — Non-identifying.
+- `latency_ms` — Non-identifying.
+
+No direct customer, order or restaurant identifiers were present in the inspected log samples.
+
+#### Inspection limitations
+
+The review examined file headers, selected report records and sample JSON/JSONL records. It did not establish that every record in every file is free of personal information. Free-text fields and precise timestamps require continued review.
+
+Derived datasets retain identifiers when those columns are carried forward from source datasets. Statistical summaries should not automatically be treated as anonymous.
+
+Access to source and derived datasets should be restricted, and prediction logs should continue excluding direct identifiers and raw request bodies.
+
 ## Human Oversight Policy
 
 The cancellation-risk model uses three operational risk bands based on
