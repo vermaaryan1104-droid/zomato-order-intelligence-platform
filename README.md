@@ -382,11 +382,14 @@ Docker verification completed successfully:
 - ChromaDB index generated inside the Docker image.
 - Cross-encoder model downloaded during image build.
 - Container started successfully on port 8000.
-- `/health` and `/info` endpoints returned successful responses.
-- `/predict/eta` returned an ETA prediction using `eta-v1`.
-- `/predict/cancel-risk` returned a cancellation prediction using `cancel-v1`.
-- `/support/ask` returned relevant refund policy information.
-- Prompt-injection test was refused by the input guardrail.
+- `GET /health` and `GET /info` returned successful responses.
+- Direct requests to the running container returned successful responses for all three application routes:
+  - `POST /predict/eta` returned an ETA prediction using `eta-v1`.
+  - `POST /predict/cancel-risk` returned a cancellation probability using `cancel-v1`.
+  - `POST /support/ask` retrieved refund policy `ZPOL-RF-03`.
+- The prompt-injection test was refused by the input guardrail.
+
+The three direct Docker endpoint results are recorded in [`docs/verification_log.md`](docs/verification_log.md), under **Docker API endpoint verification — 17 December 2026**. These manual container checks are separate from the local TestClient regression tests and GitHub Actions CI.
 
 The local ChromaDB directory is excluded from the Docker build context. The index is rebuilt inside the image from the policy corpus.
 
@@ -591,7 +594,7 @@ The project uses free and locally runnable software. It does not require a paid 
 | Embedding dimensions | 384 |
 | Vector database | Local ChromaDB |
 | Re-ranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| Docker | Docker Desktop; image build and container endpoint tests completed successfully |
+| Docker | Docker Desktop; image build, container startup, health/info checks and three direct application endpoint checks recorded as passing |
 | Version control | Git and public GitHub repository |
 
 The embedding model and cross-encoder are publicly downloadable and run locally after download. The project does not depend on a paid hosted embedding or LLM API.
