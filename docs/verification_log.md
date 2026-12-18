@@ -66,7 +66,7 @@ Verified in the browser:
 - `GET http://localhost:8000/health` returned `{"status":"ok"}`.
 - `GET http://localhost:8000/info` returned the ETA and cancellation model versions and feature lists.
 
-**Scope note:** Docker prediction endpoints (`/predict/eta`, `/predict/cancel-risk`) and the support endpoint (`/support/ask`) still require direct container-level request tests. The local TestClient API regression tests are recorded separately and do not by themselves prove those routes were tested through the running container.
+**Direct endpoint verification:** The three application routes were subsequently tested through the running container on 17 December 2026. The recorded request results are listed in section 9, **Docker API endpoint verification — 17 December 2026**, below. This evidence is separate from the local TestClient API regression tests.
 
 ### Useful Docker commands
 
