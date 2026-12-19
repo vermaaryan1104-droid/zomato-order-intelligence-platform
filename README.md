@@ -448,8 +448,7 @@ Documentation files:
 - `docs/decisions.md`
 - `docs/verification_log.md`
 
-**Privacy audit note:** The project brief requires a privacy table for every column in every data file. The report should be checked against the complete `data/` directory, including cleaned, split and imputed CSVs and the out-of-scope JSON file, before submission. Do not treat a partial source-file audit as proof that every derived file has been covered.
-
+**Privacy audit note:** The data-file inventory was checked against the complete `data/` directory: 14 files in total, including 11 CSV files and three JSON files. All CSV headers and the JSON key fields were compared with the privacy coverage documented in `reports/partE_serving_and_responsible_ai.md`. The JSON review used sample records rather than an exhaustive inspection of every record. This is a schema-level privacy review, not a guarantee that every individual record or free-text value is free of personal information. Continued review is required before using real customer data.
 ---
 
 ## 8. Repository structure
@@ -800,19 +799,19 @@ Make sure Docker Desktop is running.
 Build the Docker image:
 
 ```powershell
-docker build -t zomato-order-intelligence:latest .
+docker --context default build -t zomato-order-intelligence:latest .
 ```
 
 Start the container:
 
 ```powershell
-docker run -d --name zomato-api -p 8000:8000 zomato-order-intelligence:latest
+docker --context default run -d --name zomato-api -p 8000:8000 zomato-order-intelligence:latest
 ```
 
 Check the running container:
 
 ```powershell
-docker ps
+docker --context default ps
 ```
 
 Open these URLs in your browser:
@@ -823,14 +822,14 @@ Open these URLs in your browser:
 View container logs:
 
 ```powershell
-docker logs zomato-api
+docker --context default logs zomato-api
 ```
 
 Stop and remove the container:
 
 ```powershell
-docker stop zomato-api
-docker rm zomato-api
+docker --context default stop zomato-api
+docker --context default rm zomato-api
 ```
 
 The Docker image builds the ChromaDB policy index and downloads the cross-encoder model during image creation.
