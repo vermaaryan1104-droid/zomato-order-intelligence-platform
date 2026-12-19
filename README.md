@@ -777,9 +777,9 @@ The local service is available at:
 
 | URL | Purpose |
 |---|---|
-| `http://127.0.0.1:8000/` | API welcome route |
-| `http://127.0.0.1:8000/health` | Health check |
-| `http://127.0.0.1:8000/info` | Model and feature information |
+| / | API welcome route |
+| /health | Health check |
+| /info | Model and feature information |
 
 Prediction and support routes:
 
@@ -817,10 +817,9 @@ docker ps
 
 Open these URLs in your browser:
 
-- `http://localhost:8000/health`
-- `http://localhost:8000/info`
-- `http://localhost:8000/docs`
-
+- /health
+- /info
+- /docs
 View container logs:
 
 ```powershell
@@ -909,17 +908,13 @@ The previously checked history showed 23 commits across 11 calendar days between
 
 ### Submission repository
 
-Public GitHub repository:
-
-`https://github.com/vermaaryan1104-droid/zomato-order-intelligence-platform`
+This public repository is the complete project deliverable.
 
 Required branch:
 
 `main`
 
-Submission link:
-
-`https://github.com/vermaaryan1104-droid/zomato-order-intelligence-platform/tree/main`
+Submit one repository link pointing to this exact `main` branch, using the URL format specified in the submission instructions.
 
 The repository itself must contain the complete graded deliverable. Do not rely on another repository, hosted application, dashboard, notebook, shared drive, video or external experiment-tracking link.
 
